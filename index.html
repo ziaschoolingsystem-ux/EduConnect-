@@ -6,7 +6,7 @@
 <title>EduConnect</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230E8F63'/><path d='M22 62V38l28-12 28 12v24L50 74z' fill='%23F2A93B'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@500;700&family=Noto+Sans+Arabic:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@700&family=Noto+Sans+Arabic:wght@400;700&family=Plus+Jakarta+Sans:wght@400;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light;--ink:#0B3D2E;--ink2:#4B6B5E;--sky:#14A06A;--mint:#17B890;--bus:#FFC93C;--coral:#FF6B5B;--paper:#F2FBF5;--card:#fff;--line:#D3EADB;--r:18px;
 --ur:'Noto Sans Arabic',sans-serif;--en:'Plus Jakarta Sans',sans-serif}
@@ -92,8 +92,8 @@ label{display:block;font-weight:500;margin-block:12px 4px}
 // EduConnect — حصہ 1: بنیاد (ڈیزائن، دو زبانیں، اکاؤنٹ، رجسٹریشن، ڈائریکٹری، ڈیش بورڈ شیل)
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut,
-  onAuthStateChanged, sendEmailVerification, sendPasswordResetEmail } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, setDoc, getDoc, collection, getDocs, query, where, writeBatch, serverTimestamp, addDoc, updateDoc, deleteDoc, orderBy, limit, increment }
+  onAuthStateChanged, sendEmailVerification, sendPasswordResetEmail, deleteUser, reauthenticateWithCredential, EmailAuthProvider } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, getDocFromCache, initializeFirestore, persistentLocalCache, persistentMultipleTabManager, doc, setDoc, getDoc, collection, getDocs, query, where, writeBatch, serverTimestamp, addDoc, updateDoc, deleteDoc, orderBy, limit, increment }
   from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 // 👉 Firebase Console > Project settings سے اپنی معلومات یہاں ڈالیں
@@ -176,6 +176,8 @@ Object.assign(T.ur,{prefAll:"سب اطلاعات",prefAtt:"صرف حاضری ک�
 Object.assign(T.en,{prefAll:"All updates",prefAtt:"Attendance alerts only",linkT:"Link a child",linkN:"Enter the 8-letter link code from the school. You will then see your child's attendance, fees and results.",linkCode:"Link code",linkGo:"Link",linkBad:"Invalid code",linkOk:"Child linked",linkMsg:"App link code for",waAsk:"Send on WhatsApp?"});
 Object.assign(T.ur,{hm:"ہوم",newCode:"اس بچے کا کوڈ پہلے سے بنا ہوا ہے۔ OK = نیا کوڈ بنائیں (پرانا بند ہو جائے گا)، Cancel = موجودہ کوڈ دکھائیں۔"});
 Object.assign(T.en,{hm:"Home",newCode:"This child already has a code. OK = make a new one (the old one stops working), Cancel = show the current code."});
+Object.assign(T.ur,{delAcc:"اکاؤنٹ حذف کریں",delSure:"کیا آپ واقعی اپنا اکاؤنٹ ہمیشہ کے لیے حذف کرنا چاہتے ہیں؟",delPw:"تصدیق کے لیے اپنا پاس ورڈ لکھیں",delDone:"اکاؤنٹ حذف ہو گیا",delPrin:"پرنسپل کا اکاؤنٹ اسکول کے ڈیٹا سمیت حذف کروانے کے لیے رابطہ کریں: 03348989092"});
+Object.assign(T.en,{delAcc:"Delete account",delSure:"Do you really want to delete your account permanently?",delPw:"Enter your password to confirm",delDone:"Account deleted",delPrin:"To delete a principal account with the school data, contact: 03348989092"});
 // ہر کردار کو کون سے مینو ملتے ہیں (حصہ 2 میں اجازتوں کے ساتھ جوڑا جائے گا)
 const MENU = { principal:["home","staff","students","teachers","attendance","fees","finance","exams","profile","community","settings"],
   teacher:["home","students","attendance","exams","profile"], finance:["home","fees","finance","community"],
@@ -184,7 +186,12 @@ const MENU = { principal:["home","staff","students","teachers","attendance","fee
 let lang = localStorage.getItem("lang") || "ur", user = null, profile = null, school = null, tab = "school";
 const t = () => T[lang], $ = s => document.querySelector(s), app$ = $("#app");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
-const toast = m => { const e = $("#toast"); e.textContent = m; e.classList.add("show"); setTimeout(() => e.classList.remove("show"), 3200); };
+const FE = { "permission-denied": ["اجازت نہیں ہے", "Not allowed"], unavailable: ["انٹرنیٹ دستیاب نہیں", "No internet connection"], "resource-exhausted": ["آج کی حد پوری ہو گئی، کل کوشش کریں", "Daily limit reached, try tomorrow"],
+  "auth/invalid-credential": ["ای میل یا پاس ورڈ غلط ہے", "Wrong email or password"], "auth/wrong-password": ["ای میل یا پاس ورڈ غلط ہے", "Wrong email or password"], "auth/user-not-found": ["یہ ای میل رجسٹر نہیں ہے", "No account with this email"],
+  "auth/email-already-in-use": ["یہ ای میل پہلے سے رجسٹر ہے", "This email is already registered"], "auth/too-many-requests": ["بہت زیادہ کوششیں، کچھ دیر بعد آزمائیں", "Too many attempts, wait a while"], "auth/network-request-failed": ["انٹرنیٹ کا مسئلہ ہے", "Network problem"],
+  "auth/weak-password": ["پاس ورڈ کمزور ہے", "Password is too weak"], "auth/invalid-email": ["ای میل درست نہیں", "Invalid email"], "auth/requires-recent-login": ["دوبارہ لاگ اِن کر کے کوشش کریں", "Log in again and retry"] };
+const fe = c => FE[c] ? FE[c][lang === "ur" ? 0 : 1] : c;
+const toast = m => { const e = $("#toast"); e.textContent = fe(m); e.classList.add("show"); setTimeout(() => e.classList.remove("show"), 3200); };
 const setLang = l => { lang = l; localStorage.setItem("lang", l); document.documentElement.lang = l; document.documentElement.dir = l === "ur" ? "rtl" : "ltr"; render(); };
 const LOGO = `<i><svg viewBox="0 0 100 100"><path d="M10 40L50 20l40 20-40 20zM24 56v18c0 8 52 8 52 0V56L50 68z"/></svg></i>EduConnect`;
 
@@ -246,7 +253,7 @@ function authView() {
    ${reg ? "" : `<p style="margin-top:14px"><a href="#" id="fp">${t().forgot}</a></p>`}</form></div></main>`;
   bindHeader();
   document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => { tab = b.dataset.t; authView(); });
-  const v = id => ($("#" + id)?.value || "").trim(), err = m => $("#er").textContent = m;
+  const v = id => ($("#" + id)?.value || "").trim(), err = m => $("#er").textContent = fe(m);
   if ($("#fp")) $("#fp").onclick = async e => { e.preventDefault(); if (!/^\S+@\S+\.\S+$/.test(v("e"))) return err(t().bad);
     try { await sendPasswordResetEmail(auth, v("e")); err(""); toast(t().sent); } catch (x) { err(x.code); } };
   $("#f").onsubmit = async e => {
@@ -353,7 +360,7 @@ async function studentsPage(pg) {
     document.querySelectorAll("[data-pr]").forEach(b => b.onclick = () => stuProfile(pg, L.find(x => x.id === b.dataset.pr), () => studentsPage(pg)));
     document.querySelectorAll("[data-qr]").forEach(b => b.onclick = () => printHTML(qrCard(L.find(x => x.id === b.dataset.qr))));
     document.querySelectorAll("[data-lk]").forEach(b => b.onclick = () => linkCodeFor(L.find(x => x.id === b.dataset.lk))); };
-  const load = async () => { try { L = (await getDocs(col)).docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.cls + a.roll).localeCompare(b.cls + b.roll, undefined, { numeric: true })); } catch (e) { toast(e.code); } draw(); };
+  const load = async () => { try { L = (await getDocs(col)).docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.cls + a.roll).localeCompare(b.cls + b.roll, undefined, { numeric: true })); } catch (e) { toast(e.code); } MC.stu = { t: Date.now(), v: L }; draw(); };
   $("#sq").oninput = draw;
   $("#sqr").onclick = () => { const q = $("#sq").value.trim().toLowerCase(); printHTML(L.filter(s => (s.name + s.father + s.cls + s.roll).toLowerCase().includes(q)).map(s => qrCard(s)).join("")); };
   $("#sf").onsubmit = async e => { e.preventDefault(); const v = i => $("#" + i).value.trim(); if (!v("sn") || !v("sc")) return toast(t().need);
@@ -367,7 +374,7 @@ async function attPage(pg) {
   pg.innerHTML = `<h2>${t().m.attendance}</h2><div class="card"><div class="grid"><div><label>${t().date}</label><input id="ad" type="date" value="${today}"></div><div><label>${t().cls}</label><select id="ac"></select></div></div><button class="btn sm" id="aqr" style="margin-top:12px">📷 ${t().qrScan}</button><div id="ar" style="margin-top:12px"></div><button class="btn pri" id="as">${t().save}</button></div>
   <div class="card"><h3>${t().summary}</h3><label>${t().month}</label><input id="am" type="month" value="${today.slice(0, 7)}"><div style="margin-block:10px"><button class="btn sm" id="sm">${t().month}</button> <button class="btn sm" id="sy">${t().year}</button></div><div id="sx" style="overflow-x:auto"></div></div>`;
   let S = [], cur = {};
-  try { S = (await getDocs(sc)).docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => a.roll.localeCompare(b.roll, undefined, { numeric: true })); } catch (e) { toast(e.code); }
+  try { S = [...(await getStudents())].sort((a, b) => a.roll.localeCompare(b.roll, undefined, { numeric: true })); } catch (e) { toast(e.code); }
   $("#ac").innerHTML = [...new Set(S.map(s => s.cls))].map(c => `<option>${esc(c)}</option>`).join("");
   const shown = () => S.filter(s => s.cls === $("#ac").value);
   const drawR = async () => {
@@ -391,7 +398,7 @@ async function attPage(pg) {
 
 // ---------- اسٹاف اور اجازتیں (پرنسپل / مینیجر) ----------
 async function staffPage(pg) {
-  let S0 = []; try { S0 = (await getDocs(collection(db, "schools", SID(), "students"))).docs.map(d => ({ id: d.id, ...d.data() })); } catch (e) { console.warn(e); }
+  let S0 = []; try { S0 = [...(await getStudents())]; } catch (e) { console.warn(e); }
   const lab = p => `<label class="ck"><input type="checkbox" value="${p}"> ${PL[lang][p]}</label>`;
   pg.innerHTML = `<h2>${t().m.staff}</h2><p class="muted">${t().staffNote}</p><form class="card" id="tf"><label>${t().name}</label><input id="tn"><label>${t().email}</label><input id="te" type="email" dir="ltr"><label>${t().pass}</label><input id="tp" dir="ltr">
    <label>${t().role}</label><select id="tr">${["teacher", "finance", "manager", "parent"].map(r => `<option value="${r}">${t().roles[r]}</option>`).join("")}</select><div id="pm" style="margin-top:10px">${PERMS.map(lab).join("")}</div><div id="kids" hidden><label>${t().phone} (${t().opt})</label><input id="tph" dir="ltr"><label>${t().kids}</label><select id="kc" multiple size="5">${S0.map(s => `<option value="${s.id}">${esc(s.name)} — ${esc(s.cls)} #${esc(s.roll)}</option>`).join("")}</select></div><div class="err" id="er"></div><button class="btn pri">${t().add}</button></form><div id="tl"></div>`;
@@ -414,7 +421,7 @@ async function staffPage(pg) {
 // ---------- فیس ----------
 async function feesPage(pg) {
   const fc = collection(db, "schools", SID(), "fees"), m0 = new Date().toISOString().slice(0, 7); let S = [];
-  try { S = (await getDocs(collection(db, "schools", SID(), "students"))).docs.map(d => ({ id: d.id, ...d.data() })); } catch (e) { toast(e.code); }
+  try { S = [...(await getStudents())]; } catch (e) { toast(e.code); }
   pg.innerHTML = `<h2>${t().m.fees}</h2><form class="card" id="ff"><label>${t().sname}</label><select id="fs">${S.map(s => `<option value="${s.id}">${esc(s.name)} — ${esc(s.cls)} #${esc(s.roll)}</option>`).join("")}</select>
    <div class="grid"><div><label>${t().month}</label><input id="fm" type="month" value="${m0}"></div><div><label>${t().due}</label><input id="fa" type="number"></div><div><label>${t().recv}</label><input id="fp" type="number"></div></div><button class="btn pri" style="margin-top:12px">${t().save}</button></form>
    <label>${t().month}</label><input id="fq" type="month" value="${m0}"><div id="fl2" style="margin-top:12px"></div>`;
@@ -495,7 +502,7 @@ async function teachersPage(pg) {
   pg.innerHTML = `<h2>${t().m.teachers}</h2><form class="card" id="tf2"><div class="grid"><div><label>${t().sname}</label><input id="t1"></div><div><label>${t().phone}</label><input id="t2" dir="ltr"></div><div><label>${t().subj}</label><input id="t3"></div></div><button class="btn pri" style="margin-top:12px">${t().add}</button></form><div id="tl2"></div>`;
   const draw = () => { $("#tl2").innerHTML = L.map(x => `<div class="card row2"><div><b>${esc(x.name)}</b> <span class="muted">${esc(x.subj)} · <span dir="ltr">${esc(x.phone)}</span></span></div><button class="btn sm" data-t="${x.id}">✕</button></div>`).join("") || `<p class="muted">${t().none2}</p>`;
     document.querySelectorAll("[data-t]").forEach(b => b.onclick = async () => { if (!confirm(t().sure)) return; await deleteDoc(doc(col, b.dataset.t)); load(); }); };
-  const load = async () => { try { L = (await getDocs(col)).docs.map(d => ({ id: d.id, ...d.data() })); } catch (e) { toast(e.code); } draw(); };
+  const load = async () => { try { L = (await getDocs(col)).docs.map(d => ({ id: d.id, ...d.data() })); } catch (e) { toast(e.code); } MC.tea = { t: Date.now(), v: L }; draw(); };
   $("#tf2").onsubmit = async e => { e.preventDefault(); if (!$("#t1").value.trim()) return toast(t().need);
     try { await addDoc(col, { name: $("#t1").value.trim(), phone: $("#t2").value.trim(), subj: $("#t3").value.trim(), createdAt: serverTimestamp() }); e.target.reset(); load(); } catch (x) { toast(x.code); } };
   load();
@@ -504,7 +511,7 @@ async function teachersPage(pg) {
 // ---------- امتحانات اور نتائج (امتحان ← کتاب ← نمبر) ----------
 async function resultsPage(pg) {
   const col = collection(db, "schools", SID(), "results"); let S = [];
-  try { S = (await getDocs(collection(db, "schools", SID(), "students"))).docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => a.roll.localeCompare(b.roll, undefined, { numeric: true })); } catch (e) { toast(e.code); }
+  try { S = [...(await getStudents())].sort((a, b) => a.roll.localeCompare(b.roll, undefined, { numeric: true })); } catch (e) { toast(e.code); }
   pg.innerHTML = `<h2>${t().m.exams}</h2><div class="card"><div class="grid"><div><label>${t().exam}</label><input id="re"></div><div><label>${t().cls}</label><select id="rc">${[...new Set(S.map(s => s.cls))].map(c => `<option>${esc(c)}</option>`).join("")}</select></div><div><label>${t().book}</label><input id="rb"></div><div><label>${t().tot}</label><input id="rt" type="number"></div></div><div id="rl" style="margin-top:12px"></div><button class="btn pri" id="rs">${t().save}</button></div>
    <div class="card"><h3>${t().view}</h3><input id="rv" placeholder="${t().exam}"><button class="btn sm" id="rg" style="margin-top:8px">${t().show}</button><div id="ro" style="margin-top:10px"></div></div>`;
   const rows = () => { $("#rl").innerHTML = S.filter(s => s.cls === $("#rc").value).map(s => `<div class="card row2"><span>${esc(s.name)} <span class="muted">#${esc(s.roll)}</span></span><input class="mk" data-s="${s.id}" type="number" style="width:90px"></div>`).join("") || `<p class="muted">${t().nostu}</p>`; };
@@ -636,7 +643,7 @@ async function parentNotices(pg) {
 // ---------- روزانہ رپورٹ: سبق، سبقی، منزل، آنے/جانے کا وقت ----------
 async function dailyPage(pg) {
   const dc = collection(db, "schools", SID(), "daily"), today = new Date().toISOString().slice(0, 10); let S = [];
-  try { S = (await getDocs(collection(db, "schools", SID(), "students"))).docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => a.roll.localeCompare(b.roll, undefined, { numeric: true })); } catch (e) { toast(e.code); }
+  try { S = [...(await getStudents())].sort((a, b) => a.roll.localeCompare(b.roll, undefined, { numeric: true })); } catch (e) { toast(e.code); }
   pg.innerHTML = `<h2>${t().m.daily}</h2><div class="card"><div class="grid"><div><label>${t().date}</label><input id="dd" type="date" value="${today}"></div><div><label>${t().cls}</label><select id="dc">${[...new Set(S.map(s => s.cls))].map(c => `<option>${esc(c)}</option>`).join("")}</select></div></div><div id="dr" style="margin-top:12px"></div><button class="btn pri" id="ds">${t().save}</button></div>`;
   const fld = (s, k, lb, x, ty) => `<div><label>${lb}</label><input ${ty ? `type="${ty}"` : ""} data-sid="${s.id}" data-fld="${k}" value="${esc(x[k] || "")}"></div>`;
   const rows = async () => { let ex = {}; try { (await getDocs(query(dc, where("date", "==", $("#dd").value)))).docs.forEach(x => ex[x.data().studentId] = x.data()); } catch (e) { console.warn(e); }
@@ -657,7 +664,7 @@ async function parentDaily(pg) {
 // ---------- اساتذہ کی حاضری ----------
 async function tAttPage(pg) {
   const ac = collection(db, "schools", SID(), "tattendance"), today = new Date().toISOString().slice(0, 10); let S = [], cur = {};
-  try { S = (await getDocs(collection(db, "schools", SID(), "teachers"))).docs.map(d => ({ id: d.id, ...d.data() })); } catch (e) { toast(e.code); }
+  try { S = [...(await getTeachers())]; } catch (e) { toast(e.code); }
   pg.innerHTML = `<h2>${t().m.tatt}</h2><div class="card"><label>${t().date}</label><input id="ta1" type="date" value="${today}"><div id="ta2" style="margin-top:12px"></div><button class="btn pri" id="ta3">${t().save}</button></div>
    <div class="card"><h3>${t().summary}</h3><label>${t().month}</label><input id="ta4" type="month" value="${today.slice(0, 7)}"><div style="margin-block:10px"><button class="btn sm" id="ta5">${t().month}</button> <button class="btn sm" id="ta6">${t().year}</button></div><div id="ta7" style="overflow-x:auto"></div></div>`;
   const drawR = async () => { let sn = null; try { sn = await getDoc(doc(ac, $("#ta1").value)); } catch (e) { console.warn(e); } cur = sn && sn.exists() ? { ...sn.data().marks } : {};
@@ -699,7 +706,7 @@ function homeGrid(pg, items) {
   pg.querySelectorAll("[data-go]").forEach(a => a.onclick = () => { if (!LIVE.includes(a.dataset.go)) return toast(t().soon); page = a.dataset.go; dashboard(); });
 }
 async function statsRow(pg) {
-  let a = 0, b = 0; try { a = (await getDocs(collection(db, "schools", SID(), "students"))).size; b = (await getDocs(collection(db, "schools", SID(), "teachers"))).size; } catch (e) { console.warn(e); }
+  let a = 0, b = 0; try { a = (await getStudents()).length; b = (await getTeachers()).length; } catch (e) { console.warn(e); }
   pg.insertAdjacentHTML("beforeend", `<div class="grid" style="margin-top:16px"><div class="card stat"><span>${t().m.students}</span><b>${a}</b></div><div class="card stat"><span>${t().m.teachers}</span><b>${b}</b></div></div>`);
 }
 
@@ -733,7 +740,7 @@ async function videosPage(pg, canEdit) {
 // ---------- کامیابیاں اور سرٹیفکیٹ ----------
 async function awardsPage(pg, canEdit) {
   const col = collection(db, "schools", SID(), "awards"); let S = [];
-  if (canEdit) { try { S = (await getDocs(collection(db, "schools", SID(), "students"))).docs.map(d => ({ id: d.id, ...d.data() })); } catch (e) { toast(e.code); } }
+  if (canEdit) { try { S = [...(await getStudents())]; } catch (e) { toast(e.code); } }
   pg.innerHTML = `<h2>${t().m.awards}</h2>${canEdit ? `<form class="card" id="wf"><label>${t().sname}</label><select id="w1">${S.map(s => `<option value="${s.id}">${esc(s.name)} — ${esc(s.cls)}</option>`).join("")}</select><label>${t().etitle}</label><input id="w2"><label>${t().month}</label><input id="w3" type="month" value="${new Date().toISOString().slice(0, 7)}"><button class="btn pri" style="margin-top:12px">${t().add}</button></form>` : ""}<div id="wl"></div>`;
   const load = async () => { let L = [];
     try { if (canEdit) L = (await getDocs(col)).docs.map(d => ({ id: d.id, ...d.data() })); else for (const id of profile.children || []) L.push(...(await getDocs(query(col, where("studentId", "==", id)))).docs.map(d => ({ id: d.id, ...d.data() }))); } catch (e) { toast(e.code); }
@@ -915,10 +922,25 @@ function linkBox(box) {
       page = "children"; toast(t().linkOk); dashboard(); } catch (e) { toast(e.code); } };
 }
 
+// ---------- رفتار: میموری کیش (طلبہ/اساتذہ) اور پیشگی لوڈ ----------
+const MC = {};
+const cached = async (key, load, force) => { const m = MC[key]; if (m && !force && Date.now() - m.t < 300000) return m.v; const v = await load(); MC[key] = { t: Date.now(), v }; return v; };
+const getStudents = f => cached("stu", async () => (await getDocs(collection(db, "schools", SID(), "students"))).docs.map(d => ({ id: d.id, ...d.data() })), f);
+const getTeachers = f => cached("tea", async () => (await getDocs(collection(db, "schools", SID(), "teachers"))).docs.map(d => ({ id: d.id, ...d.data() })), f);
+const prefetch = () => { if (profile && profile.schoolId && ["principal", "manager", "teacher", "finance"].includes(profile.role)) { getStudents().catch(() => {}); if (BOSS()) getTeachers().catch(() => {}); } };
+
+// ---------- اکاؤنٹ حذف کرنا (Google Play کی شرط) ----------
+async function deleteMe() {
+  if (profile.role === "principal") return toast(t().delPrin);
+  if (!confirm(t().delSure)) return; const pw = prompt(t().delPw); if (!pw) return;
+  try { await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, pw)); await deleteDoc(doc(db, "quiz", user.uid)).catch(() => {}); await deleteDoc(doc(db, "users", user.uid)); await deleteUser(user); toast(t().delDone); } catch (e) { toast(e.code); }
+}
+
 // ---------- ڈیش بورڈ ----------
 const LIVE = ["home", "community", "students", "attendance", "staff", "fees", "finance", "admin", "teachers", "exams", "profile", "children", "results", "notices", "daily", "tatt", "events", "videos", "awards", "quiz", "jobs"];
 const ALL = ["home", "staff", "students", "teachers", "tatt", "attendance", "notices", "daily", "events", "videos", "awards", "fees", "finance", "exams", "profile", "quiz", "jobs", "community"];
 async function dashboard() {
+  if (!user || !profile) return;
   const st = subState();
   if (profile.blocked) return lockView("acct");
   if (st === "blocked") return lockView("blocked");
@@ -943,6 +965,7 @@ async function dashboard() {
   if (!viewer && !adm) homeGrid(pg, items);
   if (BOSS()) statsRow(pg);
   if (profile.role === "principal") followersCard(pg);
+  if (!adm) { pg.insertAdjacentHTML("beforeend", `<p style="margin-top:28px"><button class="btn sm" id="dacc">🗑 ${t().delAcc}</button></p>`); $("#dacc").onclick = deleteMe; }
 }
 
 async function render() {
@@ -952,13 +975,21 @@ async function render() {
 }
 getDoc(doc(db,"settings","app")).then(x=>{ if(x.exists()) Object.assign(CFG,x.data()); }).catch(()=>{});
 onAuthStateChanged(auth, async u => {
-  user = u; profile = school = null;
+  user = u; profile = school = null; for (const k in MC) delete MC[k];
   if (u) {
-    u.reload().then(() => { if (u.emailVerified && document.querySelector("#vr")) dashboard(); }).catch(() => {});
+    u.reload().then(() => { if (u.emailVerified && profile && document.querySelector("#vr")) dashboard(); }).catch(() => {});
+    const norm = p => { p.role = String(p.role || "").trim().toLowerCase(); return p; };
+    try { const c = await getDocFromCache(doc(db, "users", u.uid)); if (c.exists()) { profile = norm(c.data()); if (profile.schoolId) { try { const sc = await getDocFromCache(doc(db, "schools", profile.schoolId)); if (sc.exists()) school = sc.data(); } catch (e) { /* خالی */ } } } } catch (e) { /* کیش میں نہیں */ }
+    if (profile) {
+      location.hash = ""; page = "home"; render(); prefetch();
+      (async () => { try { const p = norm((await getDoc(doc(db, "users", u.uid))).data() || {}); if (user !== u || !p.role) return; let s2 = school; if (p.schoolId) s2 = (await getDoc(doc(db, "schools", p.schoolId))).data() || school;
+        const sig = x => JSON.stringify([x.p.role, x.p.blocked, x.p.children, x.p.perms, x.s && x.s.status, x.s && ms(x.s.paidUntil), x.s && ms(x.s.trialEnds)]), chg = sig({ p, s: s2 }) !== sig({ p: profile, s: school }); profile = p; school = s2; if (chg) dashboard(); } catch (e) { console.warn(e); } })();
+      return;
+    }
     // نیا اکاؤنٹ بنتے وقت دستاویز لکھنے میں لمحہ لگ سکتا ہے، اس لیے دوبارہ کوشش
     for (let i = 0; i < 5 && !profile; i++) { const s = await getDoc(doc(db, "users", u.uid)); if (s.exists()) { profile = s.data(); profile.role = String(profile.role || "").trim().toLowerCase(); } else await new Promise(r => setTimeout(r, 600)); }
     if (profile?.schoolId) school = (await getDoc(doc(db, "schools", profile.schoolId))).data();
-    location.hash = ""; page = "home";
+    location.hash = ""; page = "home"; prefetch();
   }
   render();
 });
