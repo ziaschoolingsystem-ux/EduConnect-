@@ -83,6 +83,7 @@ label{display:block;font-weight:500;margin-block:12px 4px}
 .qrov{position:fixed;inset:0;background:#000;z-index:20;display:flex;flex-direction:column}.qrov video{flex:1;object-fit:cover;width:100%;min-height:0}.qrb{display:flex;justify-content:space-between;align-items:center;padding:14px;color:#fff;font-size:1.6rem}.qc{display:inline-block;width:190px;border:1px solid #999;padding:10px;margin:6px;text-align:center;vertical-align:top;color:#000}
 .bdg{background:#FF5D5D;color:#fff;border-radius:999px;padding:0 7px;margin-inline-start:4px;font-size:.8rem;display:none}
 .bnav{display:none}@media(max-width:760px){.bnav{display:flex;position:fixed;bottom:0;inset-inline:0;background:#fff;border-top:2px solid var(--line);z-index:6;padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}.bnav a{flex:1;text-align:center;font-size:.78rem;cursor:pointer;color:var(--ink2);border-radius:12px;padding:2px 0}.bnav a span{display:block;font-size:1.45rem;line-height:1.2}.bnav a.on{color:var(--sky);font-weight:700;background:#E9F8F1}.side{display:none}body:has(.bnav){padding-bottom:78px}#toast{bottom:92px}}
+.rc{border-width:2px}.gr{color:#fff;font-weight:800;border-radius:12px;padding:6px 14px;font-size:1.2rem;font-family:var(--en)}.sb{display:grid;grid-template-columns:90px 1fr 70px;gap:8px;align-items:center;margin-top:6px}.bar{background:var(--line);border-radius:99px;height:10px;overflow:hidden}.bar i{display:block;height:100%}.aw{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#FFF8E1,#fff);border:2px solid var(--bus);border-radius:var(--r);padding:12px 16px;margin-bottom:12px}.medal{font-size:2.2rem}.awt{font-weight:700;color:#B26A00}
 </style>
 </head>
 <body>
@@ -178,6 +179,21 @@ Object.assign(T.ur,{hm:"ہوم",newCode:"اس بچے کا کوڈ پہلے سے �
 Object.assign(T.en,{hm:"Home",newCode:"This child already has a code. OK = make a new one (the old one stops working), Cancel = show the current code."});
 Object.assign(T.ur,{delAcc:"اکاؤنٹ حذف کریں",delSure:"کیا آپ واقعی اپنا اکاؤنٹ ہمیشہ کے لیے حذف کرنا چاہتے ہیں؟",delPw:"تصدیق کے لیے اپنا پاس ورڈ لکھیں",delDone:"اکاؤنٹ حذف ہو گیا",delPrin:"پرنسپل کا اکاؤنٹ اسکول کے ڈیٹا سمیت حذف کروانے کے لیے رابطہ کریں: 03348989092"});
 Object.assign(T.en,{delAcc:"Delete account",delSure:"Do you really want to delete your account permanently?",delPw:"Enter your password to confirm",delDone:"Account deleted",delPrin:"To delete a principal account with the school data, contact: 03348989092"});
+Object.assign(T.ur,{introT:"ایپ کا تعارف اور چلانے کا طریقہ",introS:"🏫 اسکول مینجمنٹ (پرنسپل، اسٹاف، والدین)",introV:"🌐 مفت ناظرین (Viewers)",howT:"چلانے کا طریقہ:",newReg:"نیو رجسٹریشن",
+ introSF:["طلبہ اور اساتذہ کا ریکارڈ، کلاس وار","روزانہ حاضری: ہاتھ سے یا QR اسکین، انٹرنیٹ نہ ہو تب بھی","آج کی رپورٹ: پورے اسکول کی حاضری ایک نظر میں","فیس، مالیات، رسید اور رپورٹس (پرنٹ/PDF)","امتحانات، خوبصورت نتیجے کا کارڈ اور سرٹیفکیٹ","اسٹاف کو الگ لاگ اِن اور مخصوص اجازتیں","والدین کو بچے کی حاضری، فیس، نتائج، ہوم ورک اور اعلانات","اسکول کی عوامی پروفائل، ایونٹس اور نوکریاں"],
+ introSS:["نیو رجسٹریشن میں اسکول کا ٹیب چنیں اور اسکول رجسٹر کریں","طلبہ اور اساتذہ شامل کریں","اسٹاف کو اکاؤنٹ دیں؛ والدین ربط کوڈ سے خود بچہ جوڑ سکتے ہیں","روزانہ حاضری لگائیں، اعلانات دیں، ہوم پر سرچ سے کسی بھی بچے کا مکمل ڈیٹا دیکھیں"],
+ introVF:["اسکولوں کی پروفائلز، پوسٹس، تصاویر اور ایونٹس دیکھیں","اسکولوں کو فالو کریں، لائک اور تبصرے کریں","روزانہ کوئز، پوائنٹس اور لیڈر بورڈ","ٹیچر جاب پورٹل: نوکری دیکھیں یا شائع کریں","والدین اپنا ربط کوڈ ڈال کر بچہ جوڑ سکتے ہیں"],
+ introVS:["نیو رجسٹریشن میں مفت اکاؤنٹ چنیں","ای میل کی تصدیق کریں","کمیونٹی، کوئز اور جابز استعمال کریں"],
+ ssT:"طالب علم تلاش کریں",ssP:"نام، والد کا نام، کلاس یا رول نمبر لکھیں",notM:"درج نہیں",pass:"کامیاب",fail:"ناکام",grade:"گریڈ",principalSig:"پرنسپل کے دستخط",teacherSig:"کلاس ٹیچر کے دستخط",
+ anT:"اعلان، خوشخبری اور ووٹنگ",audT:"کس کو نظر آئے",audP:"عوامی (سب کو)",audS:"صرف اسکول پرنسپل",news:"خوشخبری",poll:"ووٹنگ",pollOpts:"ووٹنگ کے آپشن (کاما سے الگ)",voted:"آپ کا ووٹ درج ہو گیا",results:"نتائج",boardMod:"عوامی بورڈ کی نگرانی"});
+Object.assign(T.en,{introT:"About the app and how to use it",introS:"🏫 School management (principal, staff, parents)",introV:"🌐 Free viewers",howT:"How to use:",newReg:"New registration",
+ introSF:["Student and teacher records, class-wise","Daily attendance: by hand or QR scan, even offline","Today's report: whole-school attendance at a glance","Fees, finance, receipts and reports (print/PDF)","Exams, a beautiful result card and certificates","Separate staff logins with limited permissions","Parents see attendance, fees, results, homework and notices","Public school profile, events and jobs"],
+ introSS:["In New registration choose the School tab and register","Add students and teachers","Give staff accounts; parents can link a child themselves with a code","Mark daily attendance, post notices, and search any student on Home for full data"],
+ introVF:["See school profiles, posts, photos and events","Follow schools, like and comment","Daily quiz, points and leaderboard","Teacher jobs: browse or post","Parents can add a child with a link code"],
+ introVS:["In New registration choose the free account","Verify your email","Use the community, quiz and jobs"],
+ ssT:"Find a student",ssP:"Type name, father's name, class or roll no.",notM:"Not marked",pass:"Pass",fail:"Fail",grade:"Grade",principalSig:"Principal's signature",teacherSig:"Class teacher's signature",
+ anT:"Announcements, good news and polls",audT:"Who can see it",audP:"Public (everyone)",audS:"School principals only",news:"Good news",poll:"Poll",pollOpts:"Poll options (comma separated)",voted:"Your vote is recorded",results:"Results",boardMod:"Public board moderation"});
+T.ur.m.today="آج کی رپورٹ";T.en.m.today="Today's report";
 // ہر کردار کو کون سے مینو ملتے ہیں (حصہ 2 میں اجازتوں کے ساتھ جوڑا جائے گا)
 const MENU = { principal:["home","staff","students","teachers","attendance","fees","finance","exams","profile","community","settings"],
   teacher:["home","students","attendance","exams","profile"], finance:["home","fees","finance","community"],
@@ -198,7 +214,7 @@ const LOGO = `<i><svg viewBox="0 0 100 100"><path d="M10 40L50 20l40 20-40 20zM2
 function header() {
   return `<header class="top"><div class="wrap"><div class="logo" onclick="location.hash=''">${LOGO}</div>
   ${user && profile && profile.role === "parent" ? `<button class="btn sm" id="bell">🔔<span id="bn" class="bdg"></span></button>` : ""}<button class="btn sm" id="lg">${lang === "ur" ? "English" : "اردو"}</button>
-  ${user ? `<button class="btn sm" id="out">${t().logout}</button>` : `<button class="btn sm pri" id="in">${t().login}</button>`}</div></header>`;
+  ${user ? `<button class="btn sm" id="out">${t().logout}</button>` : ""}</div></header>`;
 }
 function bindHeader() {
   $("#lg").onclick = () => setLang(lang === "ur" ? "en" : "ur");
@@ -209,30 +225,28 @@ function bindHeader() {
 
 // ---------- ابتدائی صفحہ + ڈائریکٹری ----------
 async function landing() {
+  const UL = a => `<ul style="padding-inline-start:20px;margin:8px 0">${a.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`, OL = a => `<ol style="padding-inline-start:20px;margin:8px 0">${a.map(x => `<li>${esc(x)}</li>`).join("")}</ol>`;
   app$.innerHTML = header() + `<main><div class="hero"><div class="wrap"><h1>${t().tag2}</h1><p>${t().sub2}</p>
-   <div class="row"><button class="btn bus" id="r1">🌐 ${t().commGo}</button><button class="btn" id="r4">🧠 ${t().m.quiz}</button><button class="btn" id="r2">${t().login}</button><button class="btn" id="r3">${t().demoBtn}</button></div>
-   <p style="margin-top:16px"><a href="#" id="r5" style="color:#fff">${t().forSchools}</a></p></div></div>
-   <section class="blk"><div class="wrap"><div class="fg"><a class="fc" data-sc="lfeed"><span>🌐</span><b>${t().m.community}</b></a><a class="fc" data-sc="ljs"><span>💼</span><b>${t().m.jobs}</b></a><a class="fc" data-sc="lbd"><span>📅</span><b>${t().board2}</b></a><a class="fc" data-sc="lqs"><span>🧠</span><b>${t().m.quiz}</b></a><a class="fc" data-sc="ldir"><span>🏫</span><b>${t().dir}</b></a><a class="fc" id="bdemo"><span>🎬</span><b>${t().demoBtn}</b></a></div></div></section>
-   <section class="blk"><div class="wrap"><div id="lann"></div><div id="lad"></div></div></section>
+   <div class="row"><button class="btn bus" id="r3">🎬 ${t().demoBtn}</button><button class="btn" id="r2">${t().login}</button><button class="btn" id="r6">✍️ ${t().newReg}</button></div></div></div>
+   <section class="blk"><div class="wrap"><div class="fg"><a class="fc" data-sc="lfeed"><span>🌐</span><b>${t().m.community}</b></a><a class="fc" data-sc="ljs"><span>💼</span><b>${t().m.jobs}</b></a><a class="fc" data-sc="lbd"><span>📅</span><b>${t().board2}</b></a><a class="fc" data-sc="lqs"><span>🧠</span><b>${t().m.quiz}</b></a><a class="fc" data-sc="ldir"><span>🏫</span><b>${t().dir}</b></a><a class="fc" data-sc="lintro"><span>📖</span><b>${t().introT}</b></a></div></div></section>
+   <section class="blk"><div class="wrap" id="lintro"><h2>📖 ${t().introT}</h2><div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))"><div class="card"><h3>${t().introS}</h3>${UL(t().introSF)}<b>${t().howT}</b>${OL(t().introSS)}</div><div class="card"><h3>${t().introV}</h3>${UL(t().introVF)}<b>${t().howT}</b>${OL(t().introVS)}</div></div></div></section>
+   <section class="blk"><div class="wrap"><div id="lnotes"></div><div id="lann"></div><div id="lad"></div></div></section>
    <section class="blk"><div class="wrap" id="lbd"><h2>📅 ${t().board2}</h2><div id="lbx"></div></div></section>
    <section class="blk"><div class="wrap" id="lqs"><h2>🧠 ${t().m.quiz}</h2><div id="lq"></div></div></section>
    <section class="blk"><div class="wrap" id="ldir"><h2>${t().dir}</h2><input id="q" placeholder="${t().search}" aria-label="${t().search}"><div class="grid" id="dirl" style="margin-top:16px"></div></div></section>
    <section class="blk"><div class="wrap" id="ljs"><h2>💼 ${t().m.jobs}</h2><div id="lj"></div></div></section>
    <section class="blk"><div class="wrap" id="lfeed"></div></section></main>`;
   bindHeader();
-  $("#r1").onclick = () => $("#lfeed").scrollIntoView({ behavior: "smooth" });
-  $("#r4").onclick = () => $("#lqs").scrollIntoView({ behavior: "smooth" });
-  $("#bdemo").onclick = () => { location.hash = "demo"; };
-  document.querySelectorAll("[data-sc]").forEach(a => a.onclick = () => { const e = $("#" + a.dataset.sc); if (e) e.scrollIntoView({ behavior: "smooth" }); });
   $("#r2").onclick = () => { tab = "login"; location.hash = "auth"; };
   $("#r3").onclick = () => { location.hash = "demo"; };
-  $("#r5").onclick = e => { e.preventDefault(); tab = "school"; location.hash = "auth"; };
+  $("#r6").onclick = () => { tab = "viewer"; location.hash = "auth"; };
+  document.querySelectorAll("[data-sc]").forEach(a => a.onclick = () => { const e = $("#" + a.dataset.sc); if (e) e.scrollIntoView({ behavior: "smooth" }); });
   let list = [], C = {};
   const draw = () => { if (!$("#dirl")) return; const q = $("#q").value.trim().toLowerCase(), r = list.filter(s => (s.name || "").toLowerCase().includes(q));
     $("#dirl").innerHTML = r.length ? r.map(s => schoolCard(s, `<div class="muted" style="margin-top:6px">👥 ${C[s.id] || 0} ${t().followers}</div><button class="btn sm pri" data-lf style="margin-top:8px">${t().follow}</button>`)).join("") : `<p class="muted">${t().none}</p>`; };
   $("#q").oninput = draw; $("#dirl").onclick = e => { if (e.target.closest("[data-lf]")) { tab = "login"; location.hash = "auth"; } };
   getDoc(doc(db, "settings", "app")).then(x => { if (x.exists()) Object.assign(CFG, x.data()); if ($("#lann")) { $("#lann").innerHTML = annBox(); $("#lad").innerHTML = adBanner(); } }).catch(() => {});
-  publicQuiz($("#lq")); boardBox($("#lbx")); jobsPage($("#lj"), true); feed($("#lfeed"), false, null, true);
+  notesBox($("#lnotes"), "public"); publicQuiz($("#lq")); boardBox($("#lbx")); jobsPage($("#lj"), true); feed($("#lfeed"), false, null, true);
   getDocs(collection(db, "follows")).then(s => { s.docs.forEach(d => { const k = d.data().schoolId; C[k] = (C[k] || 0) + 1; }); draw(); }).catch(() => {});
   try { list = (await getDocs(query(collection(db, "schools"), where("isPublic", "==", true), where("status", "in", ["trial", "active"])))).docs.map(d => ({ id: d.id, ...d.data() })); } catch (e) { console.warn(e); }
   draw();
@@ -316,7 +330,7 @@ const PL = { ur: { students: "طلبہ کا انتظام", attendance: "حاضر
 const PRESET = { teacher: ["attendance", "results", "notices"], finance: ["fees", "finance"], manager: [], parent: [] };
 const BOSS = () => ["principal", "manager"].includes(profile.role);
 const can = p => BOSS() || (profile.perms || []).includes(p);
-const SID = () => profile.schoolId, MP = { students: "students", attendance: "attendance", fees: "fees", finance: "finance", exams: "results", notices: "notices", daily: "attendance", events: "notices", videos: "notices", awards: "results" };
+const SID = () => profile.schoolId, MP = { students: "students", attendance: "attendance", fees: "fees", finance: "finance", exams: "results", notices: "notices", daily: "attendance", today: "attendance", events: "notices", videos: "notices", awards: "results" };
 const staffAuth = getAuth(initializeApp(firebaseConfig, "staff"));
 const shrink = f => new Promise(r => { const i = new Image(); i.onload = () => { const k = Math.min(1, 640 / Math.max(i.width, i.height)), c = document.createElement("canvas"); c.width = i.width * k; c.height = i.height * k; c.getContext("2d").drawImage(i, 0, 0, c.width, c.height); r(c.toDataURL("image/jpeg", .5)); }; i.src = URL.createObjectURL(f); });
 
@@ -459,9 +473,9 @@ async function adminPage(pg) {
   const P = CFG.pay, f = (id, lb, v) => `<div><label>${lb}</label><input id="${id}" value="${esc(v)}"></div>`, KS = ["all", "trial", "active", "expired", "blocked", "pending"];
   pg.innerHTML = `<h2>${t().m.admin}</h2><p class="muted">🔒 ${esc(user.email)} · ${t().admOnly}</p><div id="as0"></div>
    <input id="asq" placeholder="${t().search}" style="margin-block:10px"><div class="seg" id="asf" style="flex-wrap:wrap;margin-bottom:12px">${KS.map((k, i) => `<button type="button" data-f="${k}" class="${i ? "" : "on"}">${t().af[k]}</button>`).join("")}</div><div id="al"></div>
-   <h2 style="margin-top:20px">${t().reports}</h2><div id="rl3"></div><div class="card" id="adc"></div>
+   <h2 style="margin-top:20px">${t().reports}</h2><div id="rl3"></div><div class="card" id="anc"></div><div class="card" id="adc"></div>
    <div class="card"><h3>${t().prices}</h3><div class="grid">${f("a1", t().trialD, CFG.trialDays)}${f("a2", t().price, CFG.monthly)}${f("a3", t().setup, CFG.setup)}${f("a4", "Bank", P.bankName)}${f("a5", t().acT, P.title)}${f("a6", t().acNo, P.account)}${f("a7", "IBAN", P.iban)}${f("a8", "Easypaisa", P.easypaisa)}${f("a9", "Easypaisa " + t().acT, P.epTitle)}</div><button class="btn pri" id="asv" style="margin-top:12px">${t().save}</button></div>`;
-  adminExtras();
+  adminExtras(); adminNotes($("#anc"));
   $("#asv").onclick = async () => { const v = i => $("#" + i).value.trim(), n = { trialDays: v("a1") === "" || isNaN(+v("a1")) ? 7 : +v("a1"), monthly: +v("a2"), setup: +v("a3"), pay: { bankName: v("a4"), title: v("a5"), account: v("a6"), iban: v("a7"), easypaisa: v("a8"), epTitle: v("a9") } };
     try { await setDoc(doc(db, "settings", "app"), n, { merge: true }); Object.assign(CFG, n); toast(t().saved); } catch (e) { toast(e.code); } };
   let L = [], flt = "all";
@@ -521,7 +535,7 @@ async function resultsPage(pg) {
       w.push(setDoc(doc(col, e.replace(/[\s\/]+/g, "-") + "_" + s.id), { exam: e, cls: s.cls, studentId: s.id, name: s.name, marks: { [b]: +i.value }, tot: { [b]: T } }, { merge: true })); });
     try { await Promise.all(w); toast(t().saved); } catch (x) { toast(x.code); } };
   $("#rg").onclick = async () => { let L = []; try { L = (await getDocs(query(col, where("exam", "==", $("#rv").value.trim())))).docs.map(d => d.data()); } catch (e) { toast(e.code); }
-    $("#ro").innerHTML = L.map(x => `<div class="card"><b>${esc(x.name)}</b> <span class="muted">${esc(x.cls)}</span><div>${resTxt(x)}</div><button class="btn sm" data-cd="${L.indexOf(x)}">🖨 ${t().card}</button></div>`).join("") || `<p class="muted">${t().none2}</p>`;
+    $("#ro").innerHTML = L.map(x => `${resCard(x)}<div style="margin:-6px 0 12px"><button class="btn sm" data-cd="${L.indexOf(x)}">🖨 ${t().card}</button></div>`).join("") || `<p class="muted">${t().none2}</p>`;
     document.querySelectorAll("[data-cd]").forEach(b => b.onclick = () => printHTML(cardHTML(L[+b.dataset.cd]))); };
 }
 
@@ -542,7 +556,7 @@ async function parentPage(pg, kind) {
   for (const k of K) { let body = "";
     if (kind === "children") body = `${esc(k.cls)} · #${esc(k.roll)} · ${esc(k.father)}`;
     else { let L = []; try { L = (await getDocs(query(collection(db, "schools", SID(), kind), where("studentId", "==", k.id)))).docs.map(d => d.data()); } catch (e) { console.warn(e); }
-      body = kind === "fees" ? L.sort((a, b) => b.month.localeCompare(a.month)).map(x => `<div class="row2"><span>${esc(x.month)}</span><span>${x.paid} / ${x.amount} ${x.amount - x.paid > 0 ? "⚠" : "✓"}</span></div>`).join("") : L.map(x => `<div class="row2"><b>${esc(x.exam)}</b><span>${resTxt(x)}</span></div>`).join("");
+      body = kind === "fees" ? L.sort((a, b) => b.month.localeCompare(a.month)).map(x => `<div class="row2"><span>${esc(x.month)}</span><span>${x.paid} / ${x.amount} ${x.amount - x.paid > 0 ? "⚠" : "✓"}</span></div>`).join("") : L.map(x => resCard(x)).join("");
       body = body || `<p class="muted">${t().none2}</p>`; }
     html += `<div class="card"><b>${esc(k.name)}</b><div class="muted" style="margin-bottom:8px">${esc(k.cls)}</div>${body}</div>`; }
   pg.innerHTML += html || `<p class="muted">${t().none2}</p>`;
@@ -554,8 +568,12 @@ let lastFin = [];
 const printHTML = html => { $("#pa").innerHTML = `<div class="pp"><h2>${esc(school?.name || "EduConnect")}</h2><p>${new Date().toLocaleDateString()}</p>${html}</div>`; document.body.classList.add("printing"); window.print(); };
 const row = (a, b) => `<tr><td>${a}</td><td>${b}</td></tr>`;
 const receiptHTML = x => `<h3>${t().receipt}</h3><table>${row(t().sname, esc(x.name))}${row(t().cls, esc(x.cls))}${row(t().mon, esc(x.month))}${row(t().due, x.amount)}${row(t().recv, x.paid)}${row(t().bal, x.amount - x.paid)}</table><p>${t().sign}: __________</p>`;
-const cardHTML = x => { const k = Object.keys(x.marks || {}), o = k.reduce((a, b) => a + x.marks[b], 0), T = k.reduce((a, b) => a + (x.tot?.[b] || 0), 0);
-  return `<h3>${t().card}</h3><p><b>${esc(x.name)}</b> — ${esc(x.cls)}<br>${t().exam}: ${esc(x.exam)}</p><table><tr><th>${t().book}</th><th>${t().got}</th><th>${t().tot}</th></tr>${k.map(b => `<tr><td>${esc(b)}</td><td>${x.marks[b]}</td><td>${x.tot?.[b] || ""}</td></tr>`).join("")}<tr><th>${t().total}</th><th>${o}</th><th>${T}</th></tr></table><p>${T ? Math.round(o / T * 100) : 0}%</p><p>${t().sign}: __________</p>`; };
+const gradeOf = p => p >= 90 ? ["A+", "#0E8F63"] : p >= 80 ? ["A", "#14A06A"] : p >= 70 ? ["B", "#3A6BFF"] : p >= 60 ? ["C", "#E69B00"] : p >= 50 ? ["D", "#FF8A3D"] : ["F", "#E5484D"];
+const resStat = x => { const k = Object.keys(x.marks || {}), o = k.reduce((a, b) => a + x.marks[b], 0), T = k.reduce((a, b) => a + (x.tot?.[b] || 0), 0), p = T ? Math.round(o / T * 100) : 0; return { k, o, T, p, g: gradeOf(p) }; };
+const resCard = x => { const { k, o, T, p, g } = resStat(x);
+  return `<div class="card rc"><div class="row2"><div><b>${esc(x.name || "")}</b> <span class="muted">${esc(x.cls || "")}</span><div class="muted">📝 ${esc(x.exam)}</div></div><div class="gr" style="background:${g[1]}">${g[0]}</div></div>${k.map(b => { const m = x.marks[b], tt = x.tot?.[b] || 0, pp = tt ? Math.round(m / tt * 100) : 0; return `<div class="sb"><span>${esc(b)}</span><div class="bar"><i style="width:${pp}%;background:${gradeOf(pp)[1]}"></i></div><b>${m}/${tt}</b></div>`; }).join("")}<div class="row2" style="margin-top:10px"><b>${t().total}: ${o}/${T}</b><b style="color:${g[1]}">${p}% — ${p >= 33 ? t().pass : t().fail}</b></div></div>`; };
+const cardHTML = x => { const { k, o, T, p, g } = resStat(x);
+  return `<div style="border:4px double #0E8F63;padding:18px"><h2 style="text-align:center;color:#0E8F63">${t().card}</h2><p><b>${esc(x.name)}</b> — ${esc(x.cls)}<br>${t().exam}: ${esc(x.exam)}</p><table><tr style="background:#E9F8F1"><th>${t().book}</th><th>${t().got}</th><th>${t().tot}</th><th>%</th><th>${t().grade}</th></tr>${k.map(b => { const m = x.marks[b], tt = x.tot?.[b] || 0, pp = tt ? Math.round(m / tt * 100) : 0; return `<tr><td>${esc(b)}</td><td>${m}</td><td>${tt}</td><td>${pp}%</td><td><b style="color:${gradeOf(pp)[1]}">${gradeOf(pp)[0]}</b></td></tr>`; }).join("")}<tr style="background:#FFF8E1"><th>${t().total}</th><th>${o}</th><th>${T}</th><th>${p}%</th><th style="color:${g[1]}">${g[0]}</th></tr></table><p style="font-size:18px"><b>${p >= 33 ? t().pass : t().fail}</b></p><div style="display:flex;justify-content:space-between;margin-top:44px"><div style="border-top:1px solid #333;padding-top:4px;width:30%">${t().teacherSig}</div><div style="border-top:1px solid #333;padding-top:4px;width:30%">${t().principalSig}</div></div></div>`; };
 const finHTML = L => { const i = L.filter(x => x.type === "in").reduce((a, x) => a + x.amount, 0), o = L.filter(x => x.type === "out").reduce((a, x) => a + x.amount, 0);
   return `<h3>${t().m.finance}</h3><table>${row(t().inc, i)}${row(t().exp, o)}${row(t().bal, i - o)}</table><table><tr><th>${t().date}</th><th>${t().note}</th><th>${t().amt}</th></tr>${L.map(x => `<tr><td>${esc(x.date)}</td><td>${x.type === "in" ? "+" : "−"} ${esc(x.note)}</td><td>${x.amount}</td></tr>`).join("")}</table>`; };
 
@@ -565,12 +583,12 @@ async function stuProfile(pg, s, back) {
   $("#bk").onclick = back; $("#pp").onclick = () => printHTML(`<h3>${esc(s.name)} — ${esc(s.cls)} #${esc(s.roll)}</h3><p>${esc(s.father)}</p>` + $("#pb").innerHTML);
   const base = c => collection(db, "schools", SID(), c), get = async q => { try { return (await getDocs(q)).docs.map(d => d.data()); } catch (e) { return []; } };
   const load = async () => {
-    const [A, F, R] = await Promise.all([get(query(base("attendance"), where("year", "==", $("#py").value))), get(query(base("fees"), where("studentId", "==", s.id))), get(query(base("results"), where("studentId", "==", s.id)))]);
+    const [A, F, R, W, DY] = await Promise.all([get(query(base("attendance"), where("year", "==", $("#py").value))), get(query(base("fees"), where("studentId", "==", s.id))), get(query(base("results"), where("studentId", "==", s.id))), get(query(base("awards"), where("studentId", "==", s.id))), get(query(base("daily"), where("studentId", "==", s.id)))]);
     const AM = {}, tot = { P: 0, A: 0, L: 0 }; A.forEach(d => { const k = (d.marks || {})[s.id]; if (!k) return; (AM[d.month] = AM[d.month] || { P: 0, A: 0, L: 0 })[k]++; tot[k]++; });
     F.sort((a, b) => b.month.localeCompare(a.month));
     $("#pb").innerHTML = `<div class="card"><h3>${t().summary}</h3><table><tr><th>${t().mon}</th><th>${t().att.P}</th><th>${t().att.A}</th><th>${t().att.L}</th></tr>${Object.keys(AM).sort().map(m => `<tr><td>${m}</td><td>${AM[m].P}</td><td>${AM[m].A}</td><td>${AM[m].L}</td></tr>`).join("")}<tr><th>${t().total}</th><th>${tot.P}</th><th>${tot.A}</th><th>${tot.L}</th></tr></table></div>
      <div class="card"><h3>${t().m.fees}</h3>${F.map((x, i) => `<div class="row2"><span>${esc(x.month)}</span><span>${x.paid} / ${x.amount} <button class="btn sm" data-rc="${i}">🖨</button></span></div>`).join("") || `<p class="muted">${t().none2}</p>`}</div>
-     <div class="card"><h3>${t().m.exams}</h3>${R.map((x, i) => `<div class="row2"><span><b>${esc(x.exam)}</b> ${resTxt(x)}</span><button class="btn sm" data-cd="${i}">🖨</button></div>`).join("") || `<p class="muted">${t().none2}</p>`}</div>`;
+     <h3 style="margin-top:14px">${t().m.exams}</h3>${R.map((x, i) => `${resCard(x)}<div style="margin:-6px 0 12px"><button class="btn sm" data-cd="${i}">🖨</button></div>`).join("") || `<p class="muted">${t().none2}</p>`}<div class="card"><h3>${t().m.awards}</h3>${W.map(x => `<div class="aw" style="margin-bottom:6px"><span class="medal">🏅</span><div><div class="awt">${esc(x.title)}</div><div class="muted">${esc(x.month)}</div></div></div>`).join("") || `<p class="muted">${t().none2}</p>`}</div><div class="card"><h3>${t().m.daily}</h3>${DY.sort((a, b) => b.date.localeCompare(a.date)).slice(0, 10).map(x => `<div class="row2" style="flex-wrap:wrap"><b>${esc(x.date)}</b><span>${t().sabaq}: ${esc(x.sabaq)} · ${t().sabqi}: ${esc(x.sabqi)} · ${t().manzil}: ${esc(x.manzil)}</span></div>`).join("") || `<p class="muted">${t().none2}</p>`}</div>`;
     document.querySelectorAll("[data-rc]").forEach(b => b.onclick = () => printHTML(receiptHTML(F[+b.dataset.rc])));
     document.querySelectorAll("[data-cd]").forEach(b => b.onclick = () => printHTML(cardHTML(R[+b.dataset.cd])));
   };
@@ -580,7 +598,7 @@ async function stuProfile(pg, s, back) {
 // ---------- کمیونٹی: اسکول تلاش، فالو، فالوورز، فیڈ ----------
 const ytId = u => { const m = (u || "").match(/(?:youtu\.be\/|v=|shorts\/|embed\/)([A-Za-z0-9_-]{11})/); return m ? m[1] : ""; };
 async function community(box, canPost) {
-  box.innerHTML = annBox() + adBanner() + `<input id="vq" placeholder="${t().findS}" style="margin-bottom:12px"><div class="grid" id="vs" style="margin-bottom:20px"></div><div id="fd"></div>`;
+  box.innerHTML = `<div id="cnotes"></div>` + annBox() + adBanner() + `<input id="vq" placeholder="${t().findS}" style="margin-bottom:12px"><div class="grid" id="vs" style="margin-bottom:20px"></div><div id="fd"></div>`; notesBox($("#cnotes"), "public");
   const F = new Set(), C = {}; let SL = [];
   await Promise.all([(async () => {
   try { (await getDocs(collection(db, "follows"))).docs.forEach(d => { const x = d.data(); C[x.schoolId] = (C[x.schoolId] || 0) + 1; if (x.uid === user.uid) F.add(x.schoolId); }); } catch (e) { console.warn(e); }
@@ -690,7 +708,7 @@ function demoView() {
 }
 
 // ---------- ہر صفحے کا پرنٹ / PDF ----------
-const IC = { home: "🏠", staff: "👥", students: "🎓", teachers: "👩‍🏫", tatt: "🗓️", attendance: "✅", notices: "📢", daily: "📖", fees: "💰", finance: "📊", exams: "📝", profile: "🏫", community: "🌐", events: "📅", awards: "🏆", videos: "🎥", children: "👨‍👩‍👧", results: "📝", admin: "⚙️", quiz: "🧠", jobs: "💼" };
+const IC = { home: "🏠", staff: "👥", students: "🎓", teachers: "👩‍🏫", tatt: "🗓️", attendance: "✅", notices: "📢", daily: "📖", fees: "💰", finance: "📊", exams: "📝", profile: "🏫", community: "🌐", events: "📅", awards: "🏆", videos: "🎥", children: "👨‍👩‍👧", results: "📝", admin: "⚙️", quiz: "🧠", jobs: "💼", today: "📊" };
 function printPage() {
   const pg = $("#pg"), c = pg.cloneNode(true), o = pg.querySelectorAll("input,select"), n = c.querySelectorAll("input,select");
   n.forEach((el, i) => { const x = o[i], s = document.createElement("span"); s.textContent = x.type === "checkbox" ? (x.checked ? "☑" : "☐") : x.tagName === "SELECT" ? (x.selectedOptions[0]?.text || "") : x.type === "file" ? "" : x.value; el.replaceWith(s); });
@@ -698,7 +716,7 @@ function printPage() {
   c.querySelectorAll("iframe").forEach(f => f.remove());
   printHTML(c.innerHTML);
 }
-const certHTML = x => `<div style="text-align:center;border:6px double #0E8F63;padding:30px"><h1>${t().cert}</h1><p>${t().certTo}</p><h2>${esc(x.name)}</h2><p>${esc(x.cls)}</p><h3>${esc(x.title)}</h3><p>${esc(x.month)}</p><p style="margin-top:40px">${t().sign}: __________</p></div>`;
+const certHTML = x => `<div style="border:10px double #0E8F63;padding:28px;text-align:center;background:#fffdf5"><div style="font-size:42px">🏅</div><h1 style="color:#0E8F63;margin:6px 0">${t().cert}</h1><p style="margin:0">${t().certTo}</p><h2 style="font-size:34px;margin:14px 0;border-bottom:2px solid #FFC93C;display:inline-block;padding:0 24px">${esc(x.name)}</h2><p>${esc(x.cls)}</p><h3 style="font-size:24px;color:#B26A00">${esc(x.title)}</h3><p>${esc(x.month)}</p><div style="display:flex;justify-content:space-around;margin-top:48px"><div style="border-top:1px solid #333;padding-top:4px;width:30%">${t().principalSig}</div><div style="border-top:1px solid #333;padding-top:4px;width:30%">${t().teacherSig}</div></div></div>`;
 
 // ---------- ہوم: فیچرز کا گرڈ اور گنتی ----------
 function homeGrid(pg, items) {
@@ -745,7 +763,7 @@ async function awardsPage(pg, canEdit) {
   const load = async () => { let L = [];
     try { if (canEdit) L = (await getDocs(col)).docs.map(d => ({ id: d.id, ...d.data() })); else for (const id of profile.children || []) L.push(...(await getDocs(query(col, where("studentId", "==", id)))).docs.map(d => ({ id: d.id, ...d.data() }))); } catch (e) { toast(e.code); }
     L.sort((a, b) => (b.month || "").localeCompare(a.month || ""));
-    $("#wl").innerHTML = L.map((x, i) => `<div class="card row2"><div><b>🏆 ${esc(x.name)}</b> <span class="muted">${esc(x.cls)}</span><div>${esc(x.title)} · ${esc(x.month)}</div></div><span><button class="btn sm" data-c="${i}">🖨</button>${canEdit ? ` <button class="btn sm" data-d="${x.id}">✕</button>` : ""}</span></div>`).join("") || `<p class="muted">${t().none2}</p>`;
+    $("#wl").innerHTML = L.map((x, i) => `<div class="card aw"><div class="medal">🏅</div><div style="flex:1"><b>${esc(x.name)}</b> <span class="muted">${esc(x.cls)}</span><div class="awt">${esc(x.title)}</div><div class="muted">${esc(x.month)}</div></div><span><button class="btn sm" data-c="${i}">🖨</button>${canEdit ? ` <button class="btn sm" data-d="${x.id}">✕</button>` : ""}</span></div>`).join("") || `<p class="muted">${t().none2}</p>`;
     document.querySelectorAll("[data-c]").forEach(b => b.onclick = () => printHTML(certHTML(L[+b.dataset.c])));
     document.querySelectorAll("[data-d]").forEach(b => b.onclick = async () => { if (!confirm(t().sure)) return; await deleteDoc(doc(col, b.dataset.d)); load(); }); };
   if (canEdit) $("#wf").onsubmit = async e => { e.preventDefault(); const s = S.find(x => x.id === $("#w1").value); if (!s || !$("#w2").value.trim()) return toast(t().need);
@@ -861,7 +879,8 @@ async function jobsPage(box, ro) {
   box.innerHTML = `${post ? `<form class="card" id="jf"><div class="grid"><div><label>${t().jtitle}</label><input id="j1"></div><div><label>${t().subj}</label><input id="j2"></div><div><label>${t().city}</label><input id="j3"></div></div><label>${t().jdet}</label><input id="j4"><button class="btn pri" style="margin-top:12px">${t().publish}</button></form>` : ""}<div id="jl"></div>`;
   const load = async () => { let L = []; try { L = (await getDocs(query(collection(db, "jobs"), orderBy("createdAt", "desc"), limit(30)))).docs.map(d => ({ id: d.id, ...d.data() })); } catch (e) { console.warn(e); }
     if (!$("#jl")) return;
-    $("#jl").innerHTML = L.map(x => `<div class="card"><b>💼 ${esc(x.title)}</b> <span class="muted">${esc(x.subj)} · ${esc(x.city)}</span><div class="muted">${x.schoolId ? "🏫" : "👤"} ${esc(x.by || x.schoolName)}</div><p>${esc(x.details)}</p>${ro || !profile ? `<button class="btn sm pri" data-lg>${t().loginI}</button>` : x.uid === user.uid ? `<button class="btn sm" data-ap="${x.id}">${t().apps}</button> <button class="btn sm" data-d="${x.id}">✕</button>` : `<button class="btn sm pri" data-ap="${x.id}">${t().apply}</button>`}<div id="a_${x.id}"></div></div>`).join("") || `<p class="muted">${t().none2}</p>`;
+    L = L.filter(x => (profile && (profile.role === "admin" || x.uid === user.uid)) || !x.createdAt?.toMillis || Date.now() - x.createdAt.toMillis() < 30 * 864e5);
+    $("#jl").innerHTML = L.map(x => `<div class="card"><b>💼 ${esc(x.title)}</b> <span class="muted">${esc(x.subj)} · ${esc(x.city)}</span><div class="muted">${x.schoolId ? "🏫" : "👤"} ${esc(x.by || x.schoolName)}</div><p>${esc(x.details)}</p>${ro || !profile ? `<button class="btn sm pri" data-lg>${t().loginI}</button>` : profile.role === "admin" ? `<button class="btn sm" data-d="${x.id}">✕</button>` : x.uid === user.uid ? `<button class="btn sm" data-ap="${x.id}">${t().apps}</button> <button class="btn sm" data-d="${x.id}">✕</button>` : `<button class="btn sm pri" data-ap="${x.id}">${t().apply}</button>`}<div id="a_${x.id}"></div></div>`).join("") || `<p class="muted">${t().none2}</p>`;
     document.querySelectorAll("#jl [data-lg]").forEach(b => b.onclick = () => { tab = "login"; location.hash = "auth"; });
     document.querySelectorAll("#jl [data-d]").forEach(b => b.onclick = async () => { if (!confirm(t().sure)) return; try { await deleteDoc(doc(db, "jobs", b.dataset.d)); load(); } catch (e) { toast(e.code); } });
     document.querySelectorAll("#jl [data-ap]").forEach(b => b.onclick = async () => { const id = b.dataset.ap, x = L.find(z => z.id === id), b2 = $("#a_" + id);
@@ -877,6 +896,8 @@ async function jobsPage(box, ro) {
 // ---------- عوامی بورڈ: اسکولوں کے ایونٹس اور اعلانات (سب کو نظر آئیں) ----------
 async function boardBox(box) {
   let L = []; try { L = (await getDocs(query(collection(db, "publicBoard"), orderBy("createdAt", "desc"), limit(20)))).docs.map(d => d.data()); } catch (e) { console.warn(e); }
+  const today = new Date().toISOString().slice(0, 10);
+  L = L.filter(x => x.type === "event" ? (!x.date || x.date >= today) : (!x.createdAt?.toMillis || Date.now() - x.createdAt.toMillis() < 30 * 864e5));
   if (!box.isConnected) return;
   box.innerHTML = L.map(x => `<div class="card"><b>${x.type === "event" ? "📅" : "📢"} ${esc(x.title || x.text)}</b>${x.date ? ` <span class="muted">${esc(x.date)}</span>` : ""}<div class="muted">🏫 ${esc(x.schoolName)}</div></div>`).join("") || `<p class="muted">${t().none2}</p>`;
 }
@@ -936,9 +957,70 @@ async function deleteMe() {
   try { await reauthenticateWithCredential(user, EmailAuthProvider.credential(user.email, pw)); await deleteDoc(doc(db, "quiz", user.uid)).catch(() => {}); await deleteDoc(doc(db, "users", user.uid)); await deleteUser(user); toast(t().delDone); } catch (e) { toast(e.code); }
 }
 
+// ---------- ہوم کا سرچ بورڈ: نام/رول نمبر لکھیں، مکمل ڈیٹا کھلے ----------
+async function studentSearch(box) {
+  box.innerHTML = `<div class="card"><h3>🔎 ${t().ssT}</h3><input id="ss1" placeholder="${t().ssP}"><div id="ss2" style="margin-top:10px"></div></div>`;
+  let S = []; try { S = await getStudents(); } catch (e) { return; }
+  const draw = () => { const q = $("#ss1").value.trim().toLowerCase(); if (!q) { $("#ss2").innerHTML = ""; return; }
+    const R = S.filter(s => (s.name + " " + s.father + " " + s.cls + " " + s.roll).toLowerCase().includes(q)).slice(0, 8);
+    $("#ss2").innerHTML = R.map(s => `<div class="card row2"><span><b>${esc(s.name)}</b> <span class="muted">${esc(s.father)} · ${esc(s.cls)} · #${esc(s.roll)}</span></span><button class="btn sm pri" data-id="${s.id}">${t().prof}</button></div>`).join("") || `<p class="muted">${t().none2}</p>`;
+    box.querySelectorAll("[data-id]").forEach(b => b.onclick = () => stuProfile($("#pg"), S.find(x => x.id === b.dataset.id), () => { page = "home"; dashboard(); })); };
+  $("#ss1").oninput = draw;
+}
+
+// ---------- آج کی رپورٹ: پورے اسکول کی حاضری، کلاس وار ----------
+async function todayPage(pg) {
+  const today = new Date().toISOString().slice(0, 10); let S = [];
+  pg.innerHTML = `<h2>${t().m.today}</h2><div class="card"><input id="tr1" type="date" value="${today}" style="width:auto"></div><div id="tr2"></div>`;
+  try { S = await getStudents(); } catch (e) { toast(e.code); }
+  const go = async () => { const d = $("#tr1").value; let A = {}, T = {};
+    try { const x = await getDoc(doc(db, "schools", SID(), "attendance", d)); if (x.exists()) A = x.data().marks || {}; } catch (e) { console.warn(e); }
+    if (BOSS()) { try { const x = await getDoc(doc(db, "schools", SID(), "tattendance", d)); if (x.exists()) T = x.data().marks || {}; } catch (e) { console.warn(e); } }
+    const C = {}; S.forEach(s => { const c = C[s.cls] = C[s.cls] || { n: 0, P: 0, A: 0, L: 0, U: 0 }; c.n++; const m = A[s.id]; if (m) c[m]++; else c.U++; });
+    const tot = { n: 0, P: 0, A: 0, L: 0, U: 0 }; Object.values(C).forEach(c => Object.keys(tot).forEach(k => { tot[k] += c[k]; }));
+    const keys = Object.keys(C).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })); let tp = null;
+    if (BOSS()) { let ts = []; try { ts = await getTeachers(); } catch (e) { console.warn(e); } tp = { n: ts.length, P: 0, A: 0, L: 0, U: 0 }; ts.forEach(x => { const m = T[x.id]; if (m) tp[m]++; else tp.U++; }); }
+    if (!$("#tr2")) return;
+    $("#tr2").innerHTML = `<div class="grid"><div class="card stat"><span>${t().total}</span><b>${tot.n}</b></div><div class="card stat"><span>✅ ${t().att.P}</span><b>${tot.P}</b></div><div class="card stat"><span>🔴 ${t().att.A}</span><b>${tot.A}</b></div><div class="card stat"><span>🟡 ${t().att.L}</span><b>${tot.L}</b></div><div class="card stat gold"><span>⚪ ${t().notM}</span><b>${tot.U}</b></div></div>
+     <div class="card" style="overflow-x:auto;margin-top:14px"><table><tr><th>${t().cls}</th><th>${t().total}</th><th>${t().att.P}</th><th>${t().att.A}</th><th>${t().att.L}</th><th>${t().notM}</th></tr>${keys.map(k => `<tr><td>${esc(k)}</td><td>${C[k].n}</td><td>${C[k].P}</td><td>${C[k].A}</td><td>${C[k].L}</td><td>${C[k].U}</td></tr>`).join("")}<tr><th>${t().total}</th><th>${tot.n}</th><th>${tot.P}</th><th>${tot.A}</th><th>${tot.L}</th><th>${tot.U}</th></tr></table></div>
+     ${tp ? `<div class="card"><h3>👩‍🏫 ${t().m.teachers}</h3>${t().total}: ${tp.n} · ${t().att.P}: ${tp.P} · ${t().att.A}: ${tp.A} · ${t().att.L}: ${tp.L} · ${t().notM}: ${tp.U}</div>` : ""}`; };
+  $("#tr1").onchange = go; go();
+}
+
+// ---------- ایڈمن کے اعلانات: عوامی / صرف اسکول پرنسپل، خوشخبری، ووٹنگ ----------
+async function notesBox(box, mode) {
+  let L = []; try { L = (await getDocs(mode === "public" ? query(collection(db, "adminNotes"), where("aud", "==", "public")) : query(collection(db, "adminNotes")))).docs.map(d => ({ id: d.id, ...d.data() })); } catch (e) { console.warn(e); }
+  if (mode !== "public") L = L.filter(x => x.aud === "schools");
+  L.sort((a, b) => (b.createdAt?.toMillis ? b.createdAt.toMillis() : 0) - (a.createdAt?.toMillis ? a.createdAt.toMillis() : 0)); L = L.slice(0, 5);
+  const voted = {}; if (user) for (const x of L.filter(z => z.kind === "poll")) { try { voted[x.id] = (await getDoc(doc(db, "votes", x.id + "_" + user.uid))).exists(); } catch (e) { /* خالی */ } }
+  if (!box.isConnected) return;
+  box.innerHTML = L.map(x => `<div class="card" style="border-color:var(--bus);background:#FFF8E1;margin-bottom:12px"><b>${x.kind === "poll" ? "🗳️" : x.kind === "news" ? "🎉" : "📢"} ${x.aud === "schools" ? "🔒 " : ""}${esc(x.text)}</b>${x.kind === "poll" ? (voted[x.id] ? `<p class="muted">✅ ${t().voted}</p>` : `<div>${(x.opts || []).map((o, i) => `<button class="btn sm" data-vt="${x.id}|${i}" style="margin:6px 6px 0 0">${esc(o)}</button>`).join("")}</div>`) : ""}</div>`).join("");
+  box.querySelectorAll("[data-vt]").forEach(b => b.onclick = async () => { if (!user) { tab = "login"; location.hash = "auth"; return; } const [id, i] = b.dataset.vt.split("|");
+    try { await setDoc(doc(db, "votes", id + "_" + user.uid), { noteId: id, uid: user.uid, choice: +i, createdAt: serverTimestamp() }); toast(t().voted); notesBox(box, mode); } catch (e) { toast(e.code); } });
+}
+async function adminNotes(box) {
+  box.innerHTML = `<h3>📣 ${t().anT}</h3><div class="grid"><div><label>${t().audT}</label><select id="an1"><option value="public">🌐 ${t().audP}</option><option value="schools">🔒 ${t().audS}</option></select></div><div><label>${t().type}</label><select id="an2"><option value="notice">📢 ${t().notice}</option><option value="news">🎉 ${t().news}</option><option value="poll">🗳️ ${t().poll}</option></select></div></div><label>${t().note}</label><input id="an3"><label>${t().pollOpts}</label><input id="an4"><button class="btn pri" id="an5" style="margin-top:10px">${t().publish}</button><div id="an6" style="margin-top:12px"></div><h3 style="margin-top:14px">🧹 ${t().boardMod}</h3><div id="an7"></div>`;
+  const load = async () => { let L = [], B = [];
+    try { L = (await getDocs(collection(db, "adminNotes"))).docs.map(d => ({ id: d.id, ...d.data() })); } catch (e) { toast(e.code); }
+    try { B = (await getDocs(query(collection(db, "publicBoard"), orderBy("createdAt", "desc"), limit(30)))).docs.map(d => ({ id: d.id, ...d.data() })); } catch (e) { console.warn(e); }
+    L.sort((a, b) => (b.createdAt?.toMillis ? b.createdAt.toMillis() : 0) - (a.createdAt?.toMillis ? a.createdAt.toMillis() : 0));
+    if (!$("#an6")) return;
+    $("#an6").innerHTML = L.map(x => `<div class="card row2" style="flex-wrap:wrap"><span>${x.aud === "schools" ? "🔒" : "🌐"} ${x.kind === "poll" ? "🗳️" : x.kind === "news" ? "🎉" : "📢"} ${esc(x.text)}</span><span>${x.kind === "poll" ? `<button class="btn sm" data-rs="${x.id}">${t().results}</button> ` : ""}<button class="btn sm" data-nx="${x.id}">✕</button></span><div id="v_${x.id}" class="muted" style="flex-basis:100%"></div></div>`).join("") || `<p class="muted">${t().none2}</p>`;
+    $("#an7").innerHTML = B.map(x => `<div class="card row2"><span>${x.type === "event" ? "📅" : "📢"} ${esc(x.title || x.text)} <span class="muted">${esc(x.schoolName)}</span></span><button class="btn sm" data-bx="${x.id}">✕</button></div>`).join("") || `<p class="muted">${t().none2}</p>`;
+    box.querySelectorAll("[data-nx]").forEach(b => b.onclick = async () => { if (!confirm(t().sure)) return; try { await deleteDoc(doc(db, "adminNotes", b.dataset.nx)); load(); } catch (e) { toast(e.code); } });
+    box.querySelectorAll("[data-bx]").forEach(b => b.onclick = async () => { if (!confirm(t().sure)) return; try { await deleteDoc(doc(db, "publicBoard", b.dataset.bx)); load(); } catch (e) { toast(e.code); } });
+    box.querySelectorAll("[data-rs]").forEach(b => b.onclick = async () => { const x = L.find(z => z.id === b.dataset.rs), cnt = (x.opts || []).map(() => 0);
+      try { (await getDocs(query(collection(db, "votes"), where("noteId", "==", x.id)))).docs.forEach(d => { const c = d.data().choice; if (cnt[c] !== undefined) cnt[c]++; }); } catch (e) { return toast(e.code); }
+      $("#v_" + x.id).textContent = (x.opts || []).map((o, i) => `${o}: ${cnt[i]}`).join(" · "); }); };
+  $("#an5").onclick = async () => { const kind = $("#an2").value, text = $("#an3").value.trim(), opts = $("#an4").value.split(/[,،]/).map(z => z.trim()).filter(Boolean);
+    if (!text || (kind === "poll" && opts.length < 2)) return toast(t().need);
+    try { await addDoc(collection(db, "adminNotes"), { aud: $("#an1").value, kind, text, opts: kind === "poll" ? opts : [], by: user.email, createdAt: serverTimestamp() }); $("#an3").value = ""; $("#an4").value = ""; load(); } catch (e) { toast(e.code); } };
+  load();
+}
+
 // ---------- ڈیش بورڈ ----------
-const LIVE = ["home", "community", "students", "attendance", "staff", "fees", "finance", "admin", "teachers", "exams", "profile", "children", "results", "notices", "daily", "tatt", "events", "videos", "awards", "quiz", "jobs"];
-const ALL = ["home", "staff", "students", "teachers", "tatt", "attendance", "notices", "daily", "events", "videos", "awards", "fees", "finance", "exams", "profile", "quiz", "jobs", "community"];
+const LIVE = ["home", "community", "students", "attendance", "staff", "fees", "finance", "admin", "teachers", "exams", "profile", "children", "results", "notices", "daily", "tatt", "events", "videos", "awards", "quiz", "jobs", "today"];
+const ALL = ["home", "today", "staff", "students", "teachers", "tatt", "attendance", "notices", "daily", "events", "videos", "awards", "fees", "finance", "exams", "profile", "quiz", "jobs", "community"];
 async function dashboard() {
   if (!user || !profile) return;
   const st = subState();
@@ -946,19 +1028,20 @@ async function dashboard() {
   if (st === "blocked") return lockView("blocked");
   if (st === "locked") return profile.role === "principal" ? payView() : lockView("expired");
   const viewer = profile.role === "viewer", ok = k => ["home", "community", "quiz", "jobs"].includes(k) || (k === "profile" ? profile.role === "principal" : ["staff", "teachers", "tatt"].includes(k) ? BOSS() : can(MP[k]));
-  const adm = profile.role === "admin", items = adm ? ["home", "admin", "community"] : viewer ? MENU.viewer : profile.role === "parent" ? MENU.parent : ALL.filter(ok), days = Math.max(0, Math.ceil((ms(school?.trialEnds) - Date.now()) / 864e5));
+  const adm = profile.role === "admin", items = adm ? ["home", "admin", "community", "jobs"] : viewer ? MENU.viewer : profile.role === "parent" ? MENU.parent : ALL.filter(ok), days = Math.max(0, Math.ceil((ms(school?.trialEnds) - Date.now()) / 864e5));
   if (!items.includes(page)) page = "home";
   app$.innerHTML = header() + `<main class="wrap dash">${viewer ? "" : `<nav class="side" aria-label="${t().menu}">${items.map(k => `<a data-k="${k}" class="${k === page ? "on" : LIVE.includes(k) ? "" : "soon"}">${t().m[k]}</a>`).join("")}</nav>`}<div class="col">${viewer ? "" : `<div class="tb"><button class="btn sm" id="pp0">🖨 ${t().print} / PDF</button></div>`}<div id="pg"></div></div></main>${viewer ? "" : `<nav class="bnav">${(adm ? ["home", "admin", "community"] : ["home", "community", "quiz", "jobs"]).map(k => `<a data-go="${k}" class="${k === page ? "on" : ""}"><span>${IC[k]}</span>${k === "home" ? t().hm : t().m[k]}</a>`).join("")}</nav>`}`;
   bindHeader(); if ($("#pp0")) $("#pp0").onclick = printPage;
   document.querySelectorAll(".bnav a").forEach(a => a.onclick = () => { page = a.dataset.go; dashboard(); });
   document.querySelectorAll(".side a").forEach(a => a.onclick = () => { if (!LIVE.includes(a.dataset.k)) return toast(t().soon); page = a.dataset.k; dashboard(); });
-  const pg = $("#pg"), PGS = profile.role === "parent" ? { community: () => community(pg, false), children: () => parentPage(pg, "children"), jobs: () => jobsPage(pg, false), quiz: () => quizPage(pg), events: () => eventsPage(pg, false), videos: () => videosPage(pg, false), awards: () => awardsPage(pg, false), notices: () => parentNotices(pg), daily: () => parentDaily(pg), fees: () => parentPage(pg, "fees"), results: () => parentPage(pg, "results") } : { teachers: () => teachersPage(pg), jobs: () => jobsPage(pg, false), quiz: () => quizPage(pg), events: () => eventsPage(pg, true), videos: () => videosPage(pg, true), awards: () => awardsPage(pg, true), tatt: () => tAttPage(pg), notices: () => noticesPage(pg), daily: () => dailyPage(pg), exams: () => resultsPage(pg), profile: () => profPage(pg), community: () => community(pg, can("post")), students: () => studentsPage(pg), attendance: () => attPage(pg), staff: () => staffPage(pg), fees: () => feesPage(pg), finance: () => finPage(pg), admin: () => adminPage(pg) };
+  const pg = $("#pg"), PGS = profile.role === "parent" ? { community: () => community(pg, false), children: () => parentPage(pg, "children"), jobs: () => jobsPage(pg, false), quiz: () => quizPage(pg), events: () => eventsPage(pg, false), videos: () => videosPage(pg, false), awards: () => awardsPage(pg, false), notices: () => parentNotices(pg), daily: () => parentDaily(pg), fees: () => parentPage(pg, "fees"), results: () => parentPage(pg, "results") } : { teachers: () => teachersPage(pg), today: () => todayPage(pg), jobs: () => jobsPage(pg, false), quiz: () => quizPage(pg), events: () => eventsPage(pg, true), videos: () => videosPage(pg, true), awards: () => awardsPage(pg, true), tatt: () => tAttPage(pg), notices: () => noticesPage(pg), daily: () => dailyPage(pg), exams: () => resultsPage(pg), profile: () => profPage(pg), community: () => community(pg, can("post")), students: () => studentsPage(pg), attendance: () => attPage(pg), staff: () => staffPage(pg), fees: () => feesPage(pg), finance: () => finPage(pg), admin: () => adminPage(pg) };
   if (!viewer && PGS[page]) { pg.innerHTML = `<div class="card"><p class="muted">⏳ ${t().loading}</p></div>`; return PGS[page](); }
   const needV = !user.emailVerified && ["principal", "viewer"].includes(profile.role);
   pg.innerHTML = `<div class="welcome hero2"><h2>${t().welcome}، ${esc(profile.name)}</h2><span class="badge">${t().roles[profile.role] || ""}</span><div style="flex-basis:100%">💡 ${dayMsg()}</div></div>
    ${needV ? `<div class="warn">${t().verify} <button class="btn sm" id="vr">${t().verified}</button></div>` : ""}
-   ${viewer ? `<p class="muted" style="margin-bottom:16px">${t().pubOnly}</p><div class="seg" style="margin-bottom:12px"><button type="button" data-vp="c" class="on">${t().m.community}</button><button type="button" data-vp="q">🧠 ${t().m.quiz}</button><button type="button" data-vp="j">💼 ${t().m.jobs}</button><button type="button" data-vp="l">👨‍👩‍👧 ${t().linkT}</button></div><div id="cm"></div>` : adm ? "" : `<div class="grid"><div class="card stat"><span class="muted">${esc(school.name)}</span><b>${t().stT[st]}</b></div>${st === "trial" ? `<div class="card stat gold"><span>${t().left}</span><b>${days}</b></div>` : ""}</div>`}`;
+   ${viewer ? `<p class="muted" style="margin-bottom:16px">${t().pubOnly}</p><div class="seg" style="margin-bottom:12px"><button type="button" data-vp="c" class="on">${t().m.community}</button><button type="button" data-vp="q">🧠 ${t().m.quiz}</button><button type="button" data-vp="j">💼 ${t().m.jobs}</button><button type="button" data-vp="l">👨‍👩‍👧 ${t().linkT}</button></div><div id="cm"></div>` : adm ? "" : `<div class="muted" style="margin-bottom:10px">🏫 ${esc(school.name)} · ${t().stT[st]}${st === "trial" ? " · " + t().left + ": " + days : ""}</div>${BOSS() || ["students", "attendance", "fees", "results"].some(p => can(p)) ? `<div id="ssb"></div>` : ""}${profile.role === "principal" ? `<div id="snotes"></div>` : ""}`}`;
   if ($("#vr")) $("#vr").onclick = async () => { await user.reload(); dashboard(); };
+  if ($("#ssb")) studentSearch($("#ssb")); if ($("#snotes")) notesBox($("#snotes"), "schools");
   if (location.search.includes("debug")) pg.insertAdjacentHTML("afterbegin", `<p class="muted" dir="ltr">UID: ${esc(user.uid)} · role: ${esc(profile.role)} · ${esc(user.email)}</p>`);
   if (viewer) { const go = k => { document.querySelectorAll("[data-vp]").forEach(b => b.classList.toggle("on", b.dataset.vp === k)); if (k === "q") quizPage($("#cm")); else if (k === "j") jobsPage($("#cm"), false); else if (k === "l") linkBox($("#cm")); else community($("#cm"), true); };
     document.querySelectorAll("[data-vp]").forEach(b => b.onclick = () => go(b.dataset.vp)); go("c"); }
