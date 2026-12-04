@@ -194,6 +194,15 @@ Object.assign(T.en,{introT:"About the app and how to use it",introS:"🏫 School
  ssT:"Find a student",ssP:"Type name, father's name, class or roll no.",notM:"Not marked",pass:"Pass",fail:"Fail",grade:"Grade",principalSig:"Principal's signature",teacherSig:"Class teacher's signature",
  anT:"Announcements, good news and polls",audT:"Who can see it",audP:"Public (everyone)",audS:"School principals only",news:"Good news",poll:"Poll",pollOpts:"Poll options (comma separated)",voted:"Your vote is recorded",results:"Results",boardMod:"Public board moderation"});
 T.ur.m.today="آج کی رپورٹ";T.en.m.today="Today's report";
+Object.assign(T.ur,{impT:"پرانے سافٹ ویئر سے ڈیٹا امپورٹ",impN:"Excel (.xlsx) یا CSV فائل چنیں۔ پہلے جائزہ دکھایا جائے گا، پہلے سے موجود طلبہ دوبارہ نہیں بنیں گے۔ پرانی .xls فائل ہو تو اسے Excel میں کھول کر .xlsx یا CSV میں محفوظ کر لیں۔",impKind:"کیا امپورٹ کرنا ہے",impFile:"فائل",tplBtn:"نمونے کی CSV فائل",impMap:"کالم ملائیں (* ضروری)",impNone:"— نہیں —",impNew:"نئے",impDup:"پہلے سے موجود (چھوڑ دیے جائیں گے)",impBad:"نامکمل (نام یا کلاس نہیں)",impGo:"امپورٹ کریں",impDone:"امپورٹ مکمل:",impBig:"فائل بہت بڑی ہے (زیادہ سے زیادہ 5000 قطاریں)",impErr:"فائل پڑھی نہیں جا سکی، .xlsx یا CSV میں محفوظ کر کے دوبارہ آزمائیں",
+ bkT:"مکمل ڈیٹا بیک اپ",bkN:"اسکول کا پورا ڈیٹا (طلبہ، اساتذہ، حاضری، فیس، نتائج، مالیات، اعلانات وغیرہ) ایک فائل میں ڈاؤن لوڈ ہوتا ہے۔ اسے Google Drive میں محفوظ رکھیں۔ پاس ورڈ اس میں شامل نہیں ہوتے۔",bkBtn:"بیک اپ ڈاؤن لوڈ کریں",stuCsv:"طلبہ کی فہرست (CSV)",bkDone:"بیک اپ تیار، ریکارڈ:",
+ rsT:"بیک اپ سے بحالی",rsN:"پہلے لی گئی بیک اپ فائل چنیں۔ اسی نمبر والے ریکارڈ دوبارہ لکھے جائیں گے، باقی ڈیٹا ویسا ہی رہے گا۔ اسٹاف اور والدین کے اکاؤنٹ بحال نہیں ہوتے۔",rsGo:"بحال کریں",rsDone:"بحالی مکمل:",rsOther:"یہ بیک اپ کسی اور اسکول کا ہے۔",rsBad:"یہ EduConnect کی درست بیک اپ فائل نہیں",sure2:"اسی نمبر والے ریکارڈ دوبارہ لکھے جائیں گے۔ جاری رکھیں؟",
+ f_name:"نام",f_father:"والد کا نام",f_cls:"کلاس",f_roll:"رول نمبر",f_adm:"داخلہ نمبر",f_admDate:"تاریخ داخلہ",f_phone:"فون",f_address:"پتہ",f_subj:"مضمون"});
+Object.assign(T.en,{impT:"Import data from old software",impN:"Choose an Excel (.xlsx) or CSV file. A preview is shown first and existing students are not duplicated. For an old .xls file, open it in Excel and save as .xlsx or CSV.",impKind:"What to import",impFile:"File",tplBtn:"Sample CSV file",impMap:"Match columns (* required)",impNone:"— none —",impNew:"New",impDup:"Already exist (skipped)",impBad:"Incomplete (no name or class)",impGo:"Import",impDone:"Import complete:",impBig:"File is too big (max 5000 rows)",impErr:"Could not read the file, save it as .xlsx or CSV and retry",
+ bkT:"Full data backup",bkN:"All school data (students, teachers, attendance, fees, results, finance, notices, etc.) downloads as one file. Keep it in Google Drive. Passwords are not included.",bkBtn:"Download backup",stuCsv:"Student list (CSV)",bkDone:"Backup ready, records:",
+ rsT:"Restore from backup",rsN:"Choose a backup file taken earlier. Records with the same ID are rewritten; other data stays as is. Staff and parent accounts are not restored.",rsGo:"Restore",rsDone:"Restore complete:",rsOther:"This backup belongs to another school.",rsBad:"Not a valid EduConnect backup file",sure2:"Records with the same ID will be rewritten. Continue?",
+ f_name:"Name",f_father:"Father's name",f_cls:"Class",f_roll:"Roll no.",f_adm:"Admission no.",f_admDate:"Admission date",f_phone:"Phone",f_address:"Address",f_subj:"Subject"});
+T.ur.m.data="ڈیٹا امپورٹ و بیک اپ";T.en.m.data="Import & backup";
 // ہر کردار کو کون سے مینو ملتے ہیں (حصہ 2 میں اجازتوں کے ساتھ جوڑا جائے گا)
 const MENU = { principal:["home","staff","students","teachers","attendance","fees","finance","exams","profile","community","settings"],
   teacher:["home","students","attendance","exams","profile"], finance:["home","fees","finance","community"],
@@ -708,7 +717,7 @@ function demoView() {
 }
 
 // ---------- ہر صفحے کا پرنٹ / PDF ----------
-const IC = { home: "🏠", staff: "👥", students: "🎓", teachers: "👩‍🏫", tatt: "🗓️", attendance: "✅", notices: "📢", daily: "📖", fees: "💰", finance: "📊", exams: "📝", profile: "🏫", community: "🌐", events: "📅", awards: "🏆", videos: "🎥", children: "👨‍👩‍👧", results: "📝", admin: "⚙️", quiz: "🧠", jobs: "💼", today: "📊" };
+const IC = { home: "🏠", staff: "👥", students: "🎓", teachers: "👩‍🏫", tatt: "🗓️", attendance: "✅", notices: "📢", daily: "📖", fees: "💰", finance: "📊", exams: "📝", profile: "🏫", community: "🌐", events: "📅", awards: "🏆", videos: "🎥", children: "👨‍👩‍👧", results: "📝", admin: "⚙️", quiz: "🧠", jobs: "💼", today: "📊", data: "💾" };
 function printPage() {
   const pg = $("#pg"), c = pg.cloneNode(true), o = pg.querySelectorAll("input,select"), n = c.querySelectorAll("input,select");
   n.forEach((el, i) => { const x = o[i], s = document.createElement("span"); s.textContent = x.type === "checkbox" ? (x.checked ? "☑" : "☐") : x.tagName === "SELECT" ? (x.selectedOptions[0]?.text || "") : x.type === "file" ? "" : x.value; el.replaceWith(s); });
@@ -1018,23 +1027,105 @@ async function adminNotes(box) {
   load();
 }
 
+// ---------- ڈیٹا امپورٹ (Excel .xlsx / CSV) ----------
+const norm = s => String(s ?? "").trim().replace(/\s+/g, " ");
+const nkey = s => norm(s).toLowerCase().replace(/[\s._-]+/g, " ");
+const xdec = s => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&#(\d+);/g, (_, n) => String.fromCharCode(+n)).replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCharCode(parseInt(n, 16))).replace(/&amp;/g, "&");
+const colIdx = ref => { let n = 0; for (const ch of ref.replace(/\d+/g, "")) n = n * 26 + ch.charCodeAt(0) - 64; return n - 1; };
+const parseCsv = text => { text = text.replace(/^\uFEFF/, ""); const first = text.split(/\r?\n/, 1)[0], d = [",", ";", "\t"].map(c => [c, first.split(c).length]).sort((a, b) => b[1] - a[1])[0][0], rows = []; let row = [], cell = "", q = false;
+  for (let i = 0; i < text.length; i++) { const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+    else if (c === '"') q = true; else if (c === d) { row.push(cell); cell = ""; } else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; } else cell += c; }
+  if (cell !== "" || row.length) { row.push(cell); rows.push(row); } return rows; };
+async function readXlsx(buf) {
+  const u = new Uint8Array(buf), dv = new DataView(buf); let e = u.length - 22; while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--; if (e < 0) throw new Error("zip");
+  const n = dv.getUint16(e + 10, true); let p = dv.getUint32(e + 16, true); const files = {};
+  for (let i = 0; i < n; i++) { const nl = dv.getUint16(p + 28, true), el = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true); files[new TextDecoder().decode(u.subarray(p + 46, p + 46 + nl))] = { meth: dv.getUint16(p + 10, true), csz: dv.getUint32(p + 20, true), off: dv.getUint32(p + 42, true) }; p += 46 + nl + el + cl; }
+  const get = async name => { const f = files[name]; if (!f) return ""; const s = f.off + 30 + dv.getUint16(f.off + 26, true) + dv.getUint16(f.off + 28, true), data = u.subarray(s, s + f.csz); if (f.meth === 0) return new TextDecoder().decode(data);
+    const ds = new DecompressionStream("deflate-raw"), w = ds.writable.getWriter(); w.write(data); w.close(); return new TextDecoder().decode(await new Response(ds.readable).arrayBuffer()); };
+  const names = Object.keys(files).filter(k => /^xl\/worksheets\/sheet\d+\.xml$/.test(k)).sort((a, b) => a.localeCompare(b, undefined, { numeric: true })); if (!names.length) throw new Error("sheet");
+  const shared = [...(await get("xl/sharedStrings.xml")).matchAll(/<si>([\s\S]*?)<\/si>/g)].map(m => xdec([...m[1].matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map(x => x[1]).join(""))), rows = [];
+  for (const rm of (await get(names[0])).matchAll(/<row\b[^>]*>([\s\S]*?)<\/row>/g)) { const row = [];
+    for (const cm of rm[1].matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) { const r = /\br="([A-Z]+\d+)"/.exec(cm[1]), tt = /\bt="(\w+)"/.exec(cm[1]), body = cm[2] || ""; if (!r) continue; const v = /<v>([\s\S]*?)<\/v>/.exec(body);
+      row[colIdx(r[1])] = tt && tt[1] === "s" ? (v ? shared[+v[1]] ?? "" : "") : tt && tt[1] === "inlineStr" ? xdec([...body.matchAll(/<t[^>]*>([\s\S]*?)<\/t>/g)].map(x => x[1]).join("")) : v ? xdec(v[1]) : ""; }
+    rows.push(Array.from(row, x => x ?? "")); }
+  return rows; }
+const readRows = async f => { const buf = await f.arrayBuffer(); if (/\.xlsx$/i.test(f.name) || new Uint8Array(buf)[0] === 0x50) return readXlsx(buf);
+  let text; try { text = new TextDecoder("utf-8", { fatal: true }).decode(buf); } catch (e) { text = new TextDecoder("windows-1256").decode(buf); } return parseCsv(text); };
+const IMP = { stu: { fields: ["name", "father", "cls", "roll", "adm", "admDate", "phone", "address"], req: ["name", "cls"], keep: ["name", "father", "cls", "roll"] }, tea: { fields: ["name", "phone", "subj"], req: ["name"], keep: ["name", "phone", "subj"] } };
+const SYN = { name: ["name", "student", "student name", "full name", "teacher", "teacher name", "نام", "طالب علم", "طالب علم کا نام", "استاد", "استاد کا نام"], father: ["father", "father name", "guardian", "والد", "والد کا نام"], cls: ["class", "grade", "کلاس", "جماعت"], roll: ["roll", "roll no", "roll number", "رول نمبر", "رول"], adm: ["admission no", "admission number", "reg no", "gr no", "داخلہ نمبر"], admDate: ["admission date", "date of admission", "تاریخ داخلہ"], phone: ["phone", "mobile", "contact", "cell", "فون", "موبائل", "رابطہ"], address: ["address", "پتہ"], subj: ["subject", "مضمون"] };
+const guessMap = (H, fields) => { const m = {}; fields.forEach(f => { m[f] = H.findIndex(h => (SYN[f] || []).some(z => nkey(h) === nkey(z))); }); return m; };
+const toRecs = (rows, map, fields) => rows.slice(1).filter(r => r.some(c => norm(c))).map((r, i) => { const o = { _row: i + 2 }; fields.forEach(f => { let v = map[f] >= 0 ? r[map[f]] : ""; if (f === "admDate" && /^\d{5}$/.test(norm(v))) v = new Date(Math.round((+v - 25569) * 864e5)).toISOString().slice(0, 10); v = norm(v); if (f === "phone" && /^3\d{9}$/.test(v)) v = "0" + v; o[f] = v; }); return o; });
+const planImport = (recs, kind, existing) => { const adm = new Set(), nm = new Set(), cr = new Set(), ok = [], dup = [], bad = [];
+  existing.forEach(s => { if (kind === "tea") nm.add(nkey(s.name) + "|" + nkey(s.phone)); else { if (s.adm) adm.add(nkey(s.adm)); nm.add(nkey(s.name) + "|" + nkey(s.father) + "|" + nkey(s.cls)); if (s.roll) cr.add(nkey(s.cls) + "|" + nkey(s.roll)); } });
+  recs.forEach(r => { if (IMP[kind].req.some(f => !r[f])) { bad.push(r); return; }
+    if (kind === "tea") { const k = nkey(r.name) + "|" + nkey(r.phone); if (nm.has(k)) dup.push(r); else { nm.add(k); ok.push(r); } return; }
+    const k1 = r.adm ? nkey(r.adm) : null, k2 = nkey(r.name) + "|" + nkey(r.father) + "|" + nkey(r.cls), k3 = r.roll ? nkey(r.cls) + "|" + nkey(r.roll) : null;
+    if ((k1 && adm.has(k1)) || nm.has(k2) || (k3 && cr.has(k3))) { dup.push(r); return; } if (k1) adm.add(k1); nm.add(k2); if (k3) cr.add(k3); ok.push(r); });
+  return { ok, dup, bad }; };
+const doImport = async (kind, ok) => { const cn = kind === "stu" ? "students" : "teachers", col = collection(db, "schools", SID(), cn); let done = 0;
+  for (let i = 0; i < ok.length; i += 400) { const b = writeBatch(db); ok.slice(i, i + 400).forEach(r => { const d = {}; IMP[kind].fields.forEach(f => { if (IMP[kind].keep.includes(f) || r[f]) d[f] = r[f] || ""; }); b.set(doc(col), { ...d, ...(kind === "stu" ? { status: "active" } : {}), imported: true, createdAt: serverTimestamp() }); }); await b.commit(); done += Math.min(400, ok.length - i); }
+  delete MC[kind === "stu" ? "stu" : "tea"]; return done; };
+const csvCell = c => { c = String(c ?? ""); return /[",\n\r]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; };
+const dl = (name, text, mime) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: mime })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); };
+
+// ---------- مکمل بیک اپ اور بحالی ----------
+const COLS = ["students", "teachers", "attendance", "tattendance", "daily", "fees", "results", "finance", "notices", "events", "videos", "awards", "alerts"];
+const ser = v => v && typeof v === "object" ? (v.toMillis ? { __ts: v.toMillis() } : Array.isArray(v) ? v.map(ser) : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, ser(x)]))) : v;
+const unser = v => v && typeof v === "object" ? (v.__ts !== undefined ? new Date(v.__ts) : Array.isArray(v) ? v.map(unser) : Object.fromEntries(Object.entries(v).map(([k, x]) => [k, unser(x)]))) : v;
+async function buildBackup() { const o = { app: "EduConnect", version: 1, exportedAt: new Date().toISOString(), school: { id: SID(), name: school?.name || "" }, data: {} };
+  for (const c of COLS) { try { o.data[c] = (await getDocs(collection(db, "schools", SID(), c))).docs.map(d => ({ id: d.id, ...ser(d.data()) })); } catch (e) { o.data[c] = []; (o.skipped = o.skipped || []).push(c); } }
+  try { o.staff = (await getDocs(query(collection(db, "users"), where("schoolId", "==", SID())))).docs.map(d => { const u = d.data(); return { id: d.id, name: u.name, email: u.email, role: u.role, perms: u.perms || [], children: u.children || [] }; }); } catch (e) { o.staff = []; }
+  return o; }
+async function restoreFrom(o) { let n = 0; for (const c of COLS) { const rows = (o.data && o.data[c]) || [];
+  for (let i = 0; i < rows.length; i += 400) { const b = writeBatch(db); rows.slice(i, i + 400).forEach(r => { const { id, ...rest } = r; b.set(doc(db, "schools", SID(), c, id), unser(rest)); }); await b.commit(); n += Math.min(400, rows.length - i); } }
+  delete MC.stu; delete MC.tea; return n; }
+
+async function dataPage(pg) {
+  pg.innerHTML = `<h2>💾 ${t().m.data}</h2>
+   <div class="card"><h3>📥 ${t().impT}</h3><p class="muted">${t().impN}</p><div class="grid"><div><label>${t().impKind}</label><select id="im1"><option value="stu">🎓 ${t().m.students}</option><option value="tea">👩‍🏫 ${t().m.teachers}</option></select></div><div><label>${t().impFile}</label><input id="im2" type="file" accept=".csv,.xlsx,.txt"></div></div><button class="btn sm" id="im3" style="margin-top:10px">⬇ ${t().tplBtn}</button><div id="im4" style="margin-top:12px"></div></div>
+   <div class="card"><h3>📤 ${t().bkT}</h3><p class="muted">${t().bkN}</p><button class="btn pri" id="bk1">⬇ ${t().bkBtn}</button> <button class="btn" id="bk2">⬇ ${t().stuCsv}</button><div id="bk3" class="muted" style="margin-top:8px"></div></div>
+   <div class="card"><h3>♻️ ${t().rsT}</h3><p class="muted">${t().rsN}</p><input id="rs1" type="file" accept=".json"><div id="rs2" style="margin-top:10px"></div></div>`;
+  $("#im3").onclick = () => { const k = $("#im1").value, rows = k === "stu" ? [["name", "father", "class", "roll", "admission no", "admission date", "phone", "address"], ["احمد علی", "محمد خان", "5", "1", "101", "2024-04-01", "03001234567", "کراچی"]] : [["name", "phone", "subject"], ["فاطمہ بی بی", "03001234567", "ریاضی"]];
+    dl(k === "stu" ? "students-template.csv" : "teachers-template.csv", "\uFEFF" + rows.map(r => r.map(csvCell).join(",")).join("\r\n"), "text/csv"); };
+  $("#im2").onchange = async () => { const f = $("#im2").files[0], box = $("#im4"), kind = $("#im1").value; if (!f) return; box.innerHTML = `<p class="muted">⏳ ${t().loading}</p>`;
+    let rows; try { rows = (await readRows(f)).filter(r => r.some(c => norm(c))); } catch (e) { return void (box.innerHTML = `<p class="err">${t().impErr}</p>`); }
+    if (rows.length < 2) return void (box.innerHTML = `<p class="err">${t().impErr}</p>`); if (rows.length > 5001) return void (box.innerHTML = `<p class="err">${t().impBig}</p>`);
+    let ex = []; try { ex = kind === "stu" ? await getStudents(true) : await getTeachers(true); } catch (e) { toast(e.code); }
+    const fields = IMP[kind].fields, H = rows[0].map(norm), map = guessMap(H, fields);
+    box.innerHTML = `<h4>${t().impMap}</h4><div class="grid">${fields.map(f => `<div><label>${t()["f_" + f]}${IMP[kind].req.includes(f) ? " *" : ""}</label><select data-mf="${f}"><option value="-1">${t().impNone}</option>${H.map((h, i) => `<option value="${i}" ${map[f] === i ? "selected" : ""}>${esc(h || "#" + (i + 1))}</option>`).join("")}</select></div>`).join("")}</div><div id="im5" style="margin-top:12px"></div>`;
+    const pv = () => { const P = planImport(toRecs(rows, map, fields), kind, ex), cols = fields.filter(f => map[f] >= 0);
+      $("#im5").innerHTML = `<div class="grid"><div class="card stat"><span>✅ ${t().impNew}</span><b>${P.ok.length}</b></div><div class="card stat"><span>♻️ ${t().impDup}</span><b>${P.dup.length}</b></div><div class="card stat"><span>⚠️ ${t().impBad}</span><b>${P.bad.length}</b></div></div>
+       <div class="card" style="overflow-x:auto;margin-top:12px"><table><tr>${cols.map(f => `<th>${t()["f_" + f]}</th>`).join("")}</tr>${P.ok.slice(0, 8).map(r => `<tr>${cols.map(f => `<td>${esc(r[f])}</td>`).join("")}</tr>`).join("")}</table></div>${P.ok.length ? `<button class="btn pri" id="im6" style="margin-top:12px">${t().impGo} (${P.ok.length})</button>` : ""}`;
+      if (P.ok.length) $("#im6").onclick = async () => { $("#im6").disabled = true; try { const n = await doImport(kind, P.ok); toast(t().impDone + " " + n); box.innerHTML = `<p>✅ ${t().impDone} <b>${n}</b></p>`; } catch (e) { toast(e.code); $("#im6").disabled = false; } }; };
+    box.querySelectorAll("[data-mf]").forEach(s => s.onchange = () => { map[s.dataset.mf] = +s.value; pv(); }); pv(); };
+  $("#bk1").onclick = async () => { $("#bk3").textContent = "⏳ " + t().loading; try { const o = await buildBackup(), n = Object.values(o.data).reduce((a, r) => a + r.length, 0);
+    dl(`educonnect-backup-${(o.school.name || "school").replace(/\s+/g, "-")}-${o.exportedAt.slice(0, 10)}.json`, JSON.stringify(o), "application/json"); $("#bk3").textContent = `✅ ${t().bkDone} ${n}` + (o.skipped ? " · ⚠ " + o.skipped.join(", ") : ""); } catch (e) { $("#bk3").textContent = ""; toast(e.code); } };
+  $("#bk2").onclick = async () => { try { const S = await getStudents(true); dl("students.csv", "\uFEFF" + [["name", "father", "class", "roll", "admission no", "admission date", "phone", "address"], ...S.map(s => [s.name, s.father, s.cls, s.roll, s.adm || "", s.admDate || "", s.phone || "", s.address || ""])].map(r => r.map(csvCell).join(",")).join("\r\n"), "text/csv"); } catch (e) { toast(e.code); } };
+  $("#rs1").onchange = async () => { const f = $("#rs1").files[0], box = $("#rs2"); if (!f) return; let o; try { o = JSON.parse(await f.text()); } catch (e) { o = null; }
+    if (!o || o.app !== "EduConnect" || !o.data) return void (box.innerHTML = `<p class="err">${t().rsBad}</p>`);
+    const n = COLS.reduce((a, c) => a + ((o.data[c] || []).length), 0);
+    box.innerHTML = `<p>${esc((o.school && o.school.name) || "")} · ${esc((o.exportedAt || "").slice(0, 10))} · <b>${n}</b></p>${o.school && o.school.id !== SID() ? `<p class="err">${t().rsOther}</p>` : ""}<button class="btn pri" id="rs3">${t().rsGo}</button>`;
+    $("#rs3").onclick = async () => { if (!confirm(t().sure2)) return; $("#rs3").disabled = true; try { const m = await restoreFrom(o); toast(t().rsDone + " " + m); box.innerHTML = `<p>✅ ${t().rsDone} <b>${m}</b></p>`; } catch (e) { toast(e.code); $("#rs3").disabled = false; } }; };
+}
+
 // ---------- ڈیش بورڈ ----------
-const LIVE = ["home", "community", "students", "attendance", "staff", "fees", "finance", "admin", "teachers", "exams", "profile", "children", "results", "notices", "daily", "tatt", "events", "videos", "awards", "quiz", "jobs", "today"];
-const ALL = ["home", "today", "staff", "students", "teachers", "tatt", "attendance", "notices", "daily", "events", "videos", "awards", "fees", "finance", "exams", "profile", "quiz", "jobs", "community"];
+const LIVE = ["home", "community", "students", "attendance", "staff", "fees", "finance", "admin", "teachers", "exams", "profile", "children", "results", "notices", "daily", "tatt", "events", "videos", "awards", "quiz", "jobs", "today", "data"];
+const ALL = ["home", "today", "staff", "students", "teachers", "tatt", "attendance", "notices", "daily", "events", "videos", "awards", "fees", "finance", "exams", "profile", "data", "quiz", "jobs", "community"];
 async function dashboard() {
   if (!user || !profile) return;
   const st = subState();
   if (profile.blocked) return lockView("acct");
   if (st === "blocked") return lockView("blocked");
   if (st === "locked") return profile.role === "principal" ? payView() : lockView("expired");
-  const viewer = profile.role === "viewer", ok = k => ["home", "community", "quiz", "jobs"].includes(k) || (k === "profile" ? profile.role === "principal" : ["staff", "teachers", "tatt"].includes(k) ? BOSS() : can(MP[k]));
+  const viewer = profile.role === "viewer", ok = k => ["home", "community", "quiz", "jobs"].includes(k) || (k === "profile" ? profile.role === "principal" : ["staff", "teachers", "tatt", "data"].includes(k) ? BOSS() : can(MP[k]));
   const adm = profile.role === "admin", items = adm ? ["home", "admin", "community", "jobs"] : viewer ? MENU.viewer : profile.role === "parent" ? MENU.parent : ALL.filter(ok), days = Math.max(0, Math.ceil((ms(school?.trialEnds) - Date.now()) / 864e5));
   if (!items.includes(page)) page = "home";
   app$.innerHTML = header() + `<main class="wrap dash">${viewer ? "" : `<nav class="side" aria-label="${t().menu}">${items.map(k => `<a data-k="${k}" class="${k === page ? "on" : LIVE.includes(k) ? "" : "soon"}">${t().m[k]}</a>`).join("")}</nav>`}<div class="col">${viewer ? "" : `<div class="tb"><button class="btn sm" id="pp0">🖨 ${t().print} / PDF</button></div>`}<div id="pg"></div></div></main>${viewer ? "" : `<nav class="bnav">${(adm ? ["home", "admin", "community"] : ["home", "community", "quiz", "jobs"]).map(k => `<a data-go="${k}" class="${k === page ? "on" : ""}"><span>${IC[k]}</span>${k === "home" ? t().hm : t().m[k]}</a>`).join("")}</nav>`}`;
   bindHeader(); if ($("#pp0")) $("#pp0").onclick = printPage;
   document.querySelectorAll(".bnav a").forEach(a => a.onclick = () => { page = a.dataset.go; dashboard(); });
   document.querySelectorAll(".side a").forEach(a => a.onclick = () => { if (!LIVE.includes(a.dataset.k)) return toast(t().soon); page = a.dataset.k; dashboard(); });
-  const pg = $("#pg"), PGS = profile.role === "parent" ? { community: () => community(pg, false), children: () => parentPage(pg, "children"), jobs: () => jobsPage(pg, false), quiz: () => quizPage(pg), events: () => eventsPage(pg, false), videos: () => videosPage(pg, false), awards: () => awardsPage(pg, false), notices: () => parentNotices(pg), daily: () => parentDaily(pg), fees: () => parentPage(pg, "fees"), results: () => parentPage(pg, "results") } : { teachers: () => teachersPage(pg), today: () => todayPage(pg), jobs: () => jobsPage(pg, false), quiz: () => quizPage(pg), events: () => eventsPage(pg, true), videos: () => videosPage(pg, true), awards: () => awardsPage(pg, true), tatt: () => tAttPage(pg), notices: () => noticesPage(pg), daily: () => dailyPage(pg), exams: () => resultsPage(pg), profile: () => profPage(pg), community: () => community(pg, can("post")), students: () => studentsPage(pg), attendance: () => attPage(pg), staff: () => staffPage(pg), fees: () => feesPage(pg), finance: () => finPage(pg), admin: () => adminPage(pg) };
+  const pg = $("#pg"), PGS = profile.role === "parent" ? { community: () => community(pg, false), children: () => parentPage(pg, "children"), jobs: () => jobsPage(pg, false), quiz: () => quizPage(pg), events: () => eventsPage(pg, false), videos: () => videosPage(pg, false), awards: () => awardsPage(pg, false), notices: () => parentNotices(pg), daily: () => parentDaily(pg), fees: () => parentPage(pg, "fees"), results: () => parentPage(pg, "results") } : { teachers: () => teachersPage(pg), data: () => dataPage(pg), today: () => todayPage(pg), jobs: () => jobsPage(pg, false), quiz: () => quizPage(pg), events: () => eventsPage(pg, true), videos: () => videosPage(pg, true), awards: () => awardsPage(pg, true), tatt: () => tAttPage(pg), notices: () => noticesPage(pg), daily: () => dailyPage(pg), exams: () => resultsPage(pg), profile: () => profPage(pg), community: () => community(pg, can("post")), students: () => studentsPage(pg), attendance: () => attPage(pg), staff: () => staffPage(pg), fees: () => feesPage(pg), finance: () => finPage(pg), admin: () => adminPage(pg) };
   if (!viewer && PGS[page]) { pg.innerHTML = `<div class="card"><p class="muted">⏳ ${t().loading}</p></div>`; return PGS[page](); }
   const needV = !user.emailVerified && ["principal", "viewer"].includes(profile.role);
   pg.innerHTML = `<div class="welcome hero2"><h2>${t().welcome}، ${esc(profile.name)}</h2><span class="badge">${t().roles[profile.role] || ""}</span><div style="flex-basis:100%">💡 ${dayMsg()}</div></div>
