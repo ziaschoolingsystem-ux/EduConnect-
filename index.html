@@ -203,6 +203,8 @@ Object.assign(T.en,{impT:"Import data from old software",impN:"Choose an Excel (
  rsT:"Restore from backup",rsN:"Choose a backup file taken earlier. Records with the same ID are rewritten; other data stays as is. Staff and parent accounts are not restored.",rsGo:"Restore",rsDone:"Restore complete:",rsOther:"This backup belongs to another school.",rsBad:"Not a valid EduConnect backup file",sure2:"Records with the same ID will be rewritten. Continue?",
  f_name:"Name",f_father:"Father's name",f_cls:"Class",f_roll:"Roll no.",f_adm:"Admission no.",f_admDate:"Admission date",f_phone:"Phone",f_address:"Address",f_subj:"Subject"});
 T.ur.m.data="ڈیٹا امپورٹ و بیک اپ";T.en.m.data="Import & backup";
+Object.assign(T.ur,{stuAct:"موجودہ طلبہ",stuAlu:"سابقہ طلبہ (Alumni)",lvType:"کیفیت",lv_left:"اسکول چھوڑ دیا",lv_transferred:"دوسرے اسکول منتقل",lv_graduated:"فارغ التحصیل",lvDate:"تاریخ",lvWhy:"وجہ",lvGo:"محفوظ کریں",restore:"بحال کریں",delPerm:"یہ ریکارڈ ہمیشہ کے لیے مٹ جائے گا اور اس کی پرانی تاریخ بے نام ہو جائے گی۔ بہتر ہے کہ طالب علم کو سابقہ طلبہ میں رہنے دیں۔ پھر بھی مٹائیں؟",dupAdm:"یہ داخلہ نمبر پہلے سے موجود ہے",qrUnknown:"یہ QR اس اسکول کے موجودہ طلبہ میں نہیں ہے",qrWrong:"یہ طالب علم دوسری کلاس کا ہے",qrDup:"حاضری پہلے سے لگ چکی ہے"});
+Object.assign(T.en,{stuAct:"Current students",stuAlu:"Former students (Alumni)",lvType:"Status",lv_left:"Left the school",lv_transferred:"Transferred to another school",lv_graduated:"Graduated",lvDate:"Date",lvWhy:"Reason",lvGo:"Save",restore:"Restore",delPerm:"This record will be erased forever and its old history becomes nameless. It is better to keep the student under Former students. Delete anyway?",dupAdm:"This admission number already exists",qrUnknown:"This QR is not a current student of this school",qrWrong:"This student belongs to another class",qrDup:"Attendance is already marked"});
 // ہر کردار کو کون سے مینو ملتے ہیں (حصہ 2 میں اجازتوں کے ساتھ جوڑا جائے گا)
 const MENU = { principal:["home","staff","students","teachers","attendance","fees","finance","exams","profile","community","settings"],
   teacher:["home","students","attendance","exams","profile"], finance:["home","fees","finance","community"],
@@ -374,20 +376,38 @@ async function feed(box, canPost, fset, ro) {
 }
 
 // ---------- طلبہ ----------
-async function studentsPage(pg) {
-  const col = collection(db, "schools", SID(), "students"); let L = [];
-  pg.innerHTML = `<h2>${t().m.students}</h2><form class="card" id="sf"><div class="grid"><div><label>${t().sname}</label><input id="sn"></div><div><label>${t().father}</label><input id="sfa"></div><div><label>${t().cls}</label><input id="sc"></div><div><label>${t().roll}</label><input id="sro"></div></div><button class="btn pri" style="margin-top:12px">${t().add}</button></form><button class="btn sm" id="sqr" style="margin-bottom:10px">🖨 ${t().qrAll}</button> <input id="sq" placeholder="${t().search2}"><div id="sl" style="margin-top:12px"></div>`;
-  const draw = () => { const q = $("#sq").value.trim().toLowerCase();
-    $("#sl").innerHTML = L.filter(s => (s.name + s.father + s.cls + s.roll).toLowerCase().includes(q)).map(s => `<div class="card row2"><div><b>${esc(s.name)}</b> <span class="muted">${esc(s.father)} · ${esc(s.cls)} · #${esc(s.roll)}</span></div><button class="btn sm pri" data-pr="${s.id}">${t().prof}</button> <button class="btn sm" data-qr="${s.id}">QR</button> <button class="btn sm" data-lk="${s.id}">🔗</button> ${can("students") ? `<button class="btn sm" data-d="${s.id}">✕</button>` : ""}</div>`).join("") || `<p class="muted">${t().nostu}</p>`;
-    document.querySelectorAll("[data-d]").forEach(b => b.onclick = async () => { if (!confirm(t().sure)) return; await deleteDoc(doc(col, b.dataset.d)); load(); });
-    document.querySelectorAll("[data-pr]").forEach(b => b.onclick = () => stuProfile(pg, L.find(x => x.id === b.dataset.pr), () => studentsPage(pg)));
-    document.querySelectorAll("[data-qr]").forEach(b => b.onclick = () => printHTML(qrCard(L.find(x => x.id === b.dataset.qr))));
-    document.querySelectorAll("[data-lk]").forEach(b => b.onclick = () => linkCodeFor(L.find(x => x.id === b.dataset.lk))); };
+const leaveData = (s, type, date, why) => ({ status: "left", leftType: type, leftDate: date, leftReason: why, leftBy: profile.name, log: [...(s.log || []), { s: "left", d: date, w: why, by: profile.name }] });
+const restoreData = s => ({ status: "active", leftType: "", leftDate: "", leftReason: "", log: [...(s.log || []), { s: "active", d: new Date().toISOString().slice(0, 10), by: profile.name }] });
+const qrCheck = (id, S, cl, cur, seen) => { const s = S.find(x => x.id === id); if (!s) return { e: "qrUnknown" }; if (s.cls !== cl) return { e: "qrWrong", s }; if (seen.has(id) || cur[id]) return { e: "qrDup", s }; return { ok: true, s }; };
+async function studentsPage(pg, view = "act") {
+  const col = collection(db, "schools", SID(), "students"), today = new Date().toISOString().slice(0, 10); let L = [];
+  pg.innerHTML = `<h2>${t().m.students}</h2><div class="seg" style="margin-bottom:12px"><button type="button" data-sv="act" class="${view === "act" ? "on" : ""}">${t().stuAct}</button><button type="button" data-sv="alu" class="${view === "alu" ? "on" : ""}">🎓 ${t().stuAlu}</button></div>
+   <form class="card" id="sf" ${view === "alu" ? "hidden" : ""}><div class="grid"><div><label>${t().sname}</label><input id="sn"></div><div><label>${t().father}</label><input id="sfa"></div><div><label>${t().cls}</label><input id="sc"></div><div><label>${t().roll}</label><input id="sro"></div><div><label>${t().f_adm} (${t().opt})</label><input id="sad"></div><div><label>${t().f_admDate} (${t().opt})</label><input id="sdt" type="date" value="${today}"></div></div><button class="btn pri" style="margin-top:12px">${t().add}</button></form>
+   <button class="btn sm" id="sqr" style="margin-bottom:10px">🖨 ${t().qrAll}</button> <input id="sq" placeholder="${t().search2}"><div id="sl" style="margin-top:12px"></div>`;
+  const rows = () => { const q = $("#sq").value.trim().toLowerCase(); return L.filter(s => (view === "alu" ? s.status === "left" : s.status !== "left") && (s.name + " " + s.father + " " + s.cls + " " + s.roll + " " + (s.adm || "")).toLowerCase().includes(q)); };
+  const info = s => `<b>${esc(s.name)}</b> <span class="muted">${esc(s.father)} · ${esc(s.cls)} · #${esc(s.roll)}${s.adm ? " · " + esc(s.adm) : ""}</span>`;
+  const save = async (s, d) => { try { await updateDoc(doc(col, s.id), d); Object.assign(s, d); MC.stu = { t: Date.now(), v: L }; draw(); toast(t().saved); } catch (e) { toast(e.code); } };
+  const draw = () => {
+    $("#sl").innerHTML = rows().map(s => view === "alu"
+      ? `<div class="card row2" style="flex-wrap:wrap"><div>${info(s)}<div class="muted">${t()["lv_" + s.leftType] || t().lv_left} · ${esc(s.leftDate || "")}${s.leftReason ? " · " + esc(s.leftReason) : ""}</div></div><span><button class="btn sm pri" data-pr="${s.id}">${t().prof}</button>${BOSS() ? ` <button class="btn sm" data-rv="${s.id}">↩️ ${t().restore}</button> <button class="btn sm" data-d="${s.id}">✕</button>` : ""}</span></div>`
+      : `<div class="card row2" style="flex-wrap:wrap"><div>${info(s)}</div><span><button class="btn sm pri" data-pr="${s.id}">${t().prof}</button> <button class="btn sm" data-qr="${s.id}">QR</button> <button class="btn sm" data-lk="${s.id}">🔗</button>${can("students") ? ` <button class="btn sm" data-lv="${s.id}">🚪</button>` : ""}</span><div id="lv_${s.id}" style="flex-basis:100%"></div></div>`).join("") || `<p class="muted">${t().nostu}</p>`;
+    const F = id => L.find(x => x.id === id);
+    document.querySelectorAll("[data-pr]").forEach(b => b.onclick = () => stuProfile(pg, F(b.dataset.pr), () => studentsPage(pg, view)));
+    document.querySelectorAll("[data-qr]").forEach(b => b.onclick = () => printHTML(qrCard(F(b.dataset.qr))));
+    document.querySelectorAll("[data-lk]").forEach(b => b.onclick = () => linkCodeFor(F(b.dataset.lk)));
+    document.querySelectorAll("[data-rv]").forEach(b => b.onclick = () => { const s = F(b.dataset.rv); if (confirm(t().sure)) save(s, restoreData(s)); });
+    document.querySelectorAll("[data-d]").forEach(b => b.onclick = async () => { if (!confirm(t().delPerm)) return; try { await deleteDoc(doc(col, b.dataset.d)); L = L.filter(x => x.id !== b.dataset.d); MC.stu = { t: Date.now(), v: L }; draw(); } catch (e) { toast(e.code); } });
+    document.querySelectorAll("[data-lv]").forEach(b => b.onclick = () => { const id = b.dataset.lv, box = $("#lv_" + id);
+      box.innerHTML = `<div class="grid" style="margin-top:8px"><div><label>${t().lvType}</label><select id="lt_${id}"><option value="left">${t().lv_left}</option><option value="transferred">${t().lv_transferred}</option><option value="graduated">${t().lv_graduated}</option></select></div><div><label>${t().lvDate}</label><input id="ld_${id}" type="date" value="${today}"></div></div><label>${t().lvWhy}</label><input id="lw_${id}"><button class="btn pri sm" id="lc_${id}" style="margin-top:8px">${t().lvGo}</button>`;
+      $("#lc_" + id).onclick = () => { const s = F(id); save(s, leaveData(s, $("#lt_" + id).value, $("#ld_" + id).value || today, $("#lw_" + id).value.trim())); }; }); };
   const load = async () => { try { L = (await getDocs(col)).docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.cls + a.roll).localeCompare(b.cls + b.roll, undefined, { numeric: true })); } catch (e) { toast(e.code); } MC.stu = { t: Date.now(), v: L }; draw(); };
+  pg.querySelectorAll("[data-sv]").forEach(b => b.onclick = () => studentsPage(pg, b.dataset.sv));
   $("#sq").oninput = draw;
-  $("#sqr").onclick = () => { const q = $("#sq").value.trim().toLowerCase(); printHTML(L.filter(s => (s.name + s.father + s.cls + s.roll).toLowerCase().includes(q)).map(s => qrCard(s)).join("")); };
+  $("#sqr").onclick = () => printHTML(rows().map(s => qrCard(s)).join(""));
   $("#sf").onsubmit = async e => { e.preventDefault(); const v = i => $("#" + i).value.trim(); if (!v("sn") || !v("sc")) return toast(t().need);
-    try { await addDoc(col, { name: v("sn"), father: v("sfa"), cls: v("sc"), roll: v("sro"), createdAt: serverTimestamp() }); e.target.reset(); load(); } catch (x) { toast(x.code); } };
+    if (v("sad") && L.some(s => s.adm && nkey(s.adm) === nkey(v("sad")))) return toast(t().dupAdm);
+    const d = { name: v("sn"), father: v("sfa"), cls: v("sc"), roll: v("sro"), status: "active", createdAt: serverTimestamp() }; if (v("sad")) d.adm = v("sad"); if (v("sdt")) d.admDate = v("sdt");
+    try { await addDoc(col, d); e.target.reset(); load(); } catch (x) { toast(x.code); } };
   load();
 }
 
@@ -406,8 +426,10 @@ async function attPage(pg) {
     document.querySelectorAll(".seg button").forEach(b => b.onclick = () => { cur[b.parentNode.dataset.s] = b.dataset.k; b.parentNode.querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); });
   };
   $("#ad").onchange = $("#ac").onchange = drawR;
-  $("#aqr").onclick = () => { const seen = new Set();
-    qrScan(id => { const s = S.find(x => x.id === id); if (!s || seen.has(id)) return false; seen.add(id); cur[id] = "P"; toast("✅ " + s.name); if (navigator.vibrate) navigator.vibrate(80); paint(); return true; },
+  $("#aqr").onclick = () => { const seen = new Set(), last = {};
+    const warn = (k, m) => { if (Date.now() - (last[k] || 0) > 3000) { last[k] = Date.now(); toast("⚠️ " + m); if (navigator.vibrate) navigator.vibrate([60, 40, 60]); } return false; };
+    qrScan(id => { const r = qrCheck(id, S, $("#ac").value, cur, seen); if (!r.ok) return warn(r.e + id, r.s ? `${r.s.name}: ${t()[r.e]}${r.e === "qrWrong" ? " (" + r.s.cls + " ≠ " + $("#ac").value + ")" : ""}` : t()[r.e]);
+      seen.add(id); cur[id] = "P"; toast("✅ " + r.s.name); if (navigator.vibrate) navigator.vibrate(80); paint(); return true; },
       () => { if (seen.size && confirm(t().qrAbs)) shown().forEach(s => { if (!seen.has(s.id) && cur[s.id] !== "L") cur[s.id] = "A"; }); paint(); }); };
   $("#as").onclick = async () => { shown().forEach(s => cur[s.id] = cur[s.id] || "P"); const d = $("#ad").value;
     setDoc(doc(ac, d), { marks: cur, month: d.slice(0, 7), year: d.slice(0, 4) }).catch(e => toast(e.code));
@@ -588,7 +610,7 @@ const finHTML = L => { const i = L.filter(x => x.type === "in").reduce((a, x) =>
 
 // ---------- طالب علم کی مکمل پروفائل ----------
 async function stuProfile(pg, s, back) {
-  pg.innerHTML = `<button class="btn sm" id="bk">← ${t().back}</button><div class="card" style="margin-top:12px"><h2>${esc(s.name)}</h2><p class="muted">${esc(s.father)} · ${esc(s.cls)} · #${esc(s.roll)}</p><label>${t().yr}</label><input id="py" type="number" value="${new Date().getFullYear()}" style="width:120px"> <button class="btn sm pri" id="pp">🖨 ${t().print}</button></div><div id="pb"></div>`;
+  pg.innerHTML = `<button class="btn sm" id="bk">← ${t().back}</button><div class="card" style="margin-top:12px"><h2>${esc(s.name)}</h2><p class="muted">${esc(s.father)} · ${esc(s.cls)} · #${esc(s.roll)}${s.adm ? ` · ${t().f_adm}: ${esc(s.adm)}` : ""}${s.admDate ? ` · ${t().f_admDate}: ${esc(s.admDate)}` : ""}</p>${s.status === "left" ? `<p class="err">🎓 ${t()["lv_" + s.leftType] || ""} — ${esc(s.leftDate || "")} ${esc(s.leftReason || "")}</p>` : ""}${(s.log || []).length ? `<p class="muted">${(s.log || []).map(x => `${x.s === "left" ? "🚪" : "↩️"} ${esc(x.d || "")}${x.w ? " (" + esc(x.w) + ")" : ""}`).join(" · ")}</p>` : ""}<label>${t().yr}</label><input id="py" type="number" value="${new Date().getFullYear()}" style="width:120px"> <button class="btn sm pri" id="pp">🖨 ${t().print}</button></div><div id="pb"></div>`;
   $("#bk").onclick = back; $("#pp").onclick = () => printHTML(`<h3>${esc(s.name)} — ${esc(s.cls)} #${esc(s.roll)}</h3><p>${esc(s.father)}</p>` + $("#pb").innerHTML);
   const base = c => collection(db, "schools", SID(), c), get = async q => { try { return (await getDocs(q)).docs.map(d => d.data()); } catch (e) { return []; } };
   const load = async () => {
@@ -832,7 +854,7 @@ async function qrScan(onCode, onStop) {
   ov.innerHTML = `<video playsinline muted autoplay></video><div class="qrb"><b id="qrc">0</b><button class="btn bus" id="qrx">${t().qrStop}</button></div>`; document.body.appendChild(ov);
   const stop = () => { clearInterval(timer); if (stream) stream.getTracks().forEach(x => x.stop()); ov.remove(); if (onStop) onStop(); };
   $("#qrx").onclick = stop;
-  try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" } }); } catch (e) { ov.remove(); return toast(t().noQr); }
+  try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" } } }); } catch (e) { try { stream = await navigator.mediaDevices.getUserMedia({ video: true }); } catch (e2) { ov.remove(); return toast(t().noQr); } }
   const v = ov.querySelector("video"); v.srcObject = stream; await v.play().catch(() => {});
   const det = new BarcodeDetector({ formats: ["qr_code"] }); let n = 0;
   timer = setInterval(async () => { try { (await det.detect(v)).forEach(b => { const m = /^ec1\|(\S+)$/.exec(b.rawValue || ""); if (m && onCode(m[1])) $("#qrc").textContent = ++n; }); } catch (e) { /* فریم تیار نہیں */ } }, 350);
@@ -955,7 +977,8 @@ function linkBox(box) {
 // ---------- رفتار: میموری کیش (طلبہ/اساتذہ) اور پیشگی لوڈ ----------
 const MC = {};
 const cached = async (key, load, force) => { const m = MC[key]; if (m && !force && Date.now() - m.t < 300000) return m.v; const v = await load(); MC[key] = { t: Date.now(), v }; return v; };
-const getStudents = f => cached("stu", async () => (await getDocs(collection(db, "schools", SID(), "students"))).docs.map(d => ({ id: d.id, ...d.data() })), f);
+const getStudentsAll = f => cached("stu", async () => (await getDocs(collection(db, "schools", SID(), "students"))).docs.map(d => ({ id: d.id, ...d.data() })), f);
+const getStudents = async f => (await getStudentsAll(f)).filter(s => s.status !== "left");
 const getTeachers = f => cached("tea", async () => (await getDocs(collection(db, "schools", SID(), "teachers"))).docs.map(d => ({ id: d.id, ...d.data() })), f);
 const prefetch = () => { if (profile && profile.schoolId && ["principal", "manager", "teacher", "finance"].includes(profile.role)) { getStudents().catch(() => {}); if (BOSS()) getTeachers().catch(() => {}); } };
 
@@ -1057,7 +1080,7 @@ const SYN = { name: ["name", "student", "student name", "full name", "teacher", 
 const guessMap = (H, fields) => { const m = {}; fields.forEach(f => { m[f] = H.findIndex(h => (SYN[f] || []).some(z => nkey(h) === nkey(z))); }); return m; };
 const toRecs = (rows, map, fields) => rows.slice(1).filter(r => r.some(c => norm(c))).map((r, i) => { const o = { _row: i + 2 }; fields.forEach(f => { let v = map[f] >= 0 ? r[map[f]] : ""; if (f === "admDate" && /^\d{5}$/.test(norm(v))) v = new Date(Math.round((+v - 25569) * 864e5)).toISOString().slice(0, 10); v = norm(v); if (f === "phone" && /^3\d{9}$/.test(v)) v = "0" + v; o[f] = v; }); return o; });
 const planImport = (recs, kind, existing) => { const adm = new Set(), nm = new Set(), cr = new Set(), ok = [], dup = [], bad = [];
-  existing.forEach(s => { if (kind === "tea") nm.add(nkey(s.name) + "|" + nkey(s.phone)); else { if (s.adm) adm.add(nkey(s.adm)); nm.add(nkey(s.name) + "|" + nkey(s.father) + "|" + nkey(s.cls)); if (s.roll) cr.add(nkey(s.cls) + "|" + nkey(s.roll)); } });
+  existing.forEach(s => { if (kind === "tea") nm.add(nkey(s.name) + "|" + nkey(s.phone)); else { if (s.adm) adm.add(nkey(s.adm)); nm.add(nkey(s.name) + "|" + nkey(s.father) + "|" + nkey(s.cls)); if (s.roll && s.status !== "left") cr.add(nkey(s.cls) + "|" + nkey(s.roll)); } });
   recs.forEach(r => { if (IMP[kind].req.some(f => !r[f])) { bad.push(r); return; }
     if (kind === "tea") { const k = nkey(r.name) + "|" + nkey(r.phone); if (nm.has(k)) dup.push(r); else { nm.add(k); ok.push(r); } return; }
     const k1 = r.adm ? nkey(r.adm) : null, k2 = nkey(r.name) + "|" + nkey(r.father) + "|" + nkey(r.cls), k3 = r.roll ? nkey(r.cls) + "|" + nkey(r.roll) : null;
@@ -1091,7 +1114,7 @@ async function dataPage(pg) {
   $("#im2").onchange = async () => { const f = $("#im2").files[0], box = $("#im4"), kind = $("#im1").value; if (!f) return; box.innerHTML = `<p class="muted">⏳ ${t().loading}</p>`;
     let rows; try { rows = (await readRows(f)).filter(r => r.some(c => norm(c))); } catch (e) { return void (box.innerHTML = `<p class="err">${t().impErr}</p>`); }
     if (rows.length < 2) return void (box.innerHTML = `<p class="err">${t().impErr}</p>`); if (rows.length > 5001) return void (box.innerHTML = `<p class="err">${t().impBig}</p>`);
-    let ex = []; try { ex = kind === "stu" ? await getStudents(true) : await getTeachers(true); } catch (e) { toast(e.code); }
+    let ex = []; try { ex = kind === "stu" ? await getStudentsAll(true) : await getTeachers(true); } catch (e) { toast(e.code); }
     const fields = IMP[kind].fields, H = rows[0].map(norm), map = guessMap(H, fields);
     box.innerHTML = `<h4>${t().impMap}</h4><div class="grid">${fields.map(f => `<div><label>${t()["f_" + f]}${IMP[kind].req.includes(f) ? " *" : ""}</label><select data-mf="${f}"><option value="-1">${t().impNone}</option>${H.map((h, i) => `<option value="${i}" ${map[f] === i ? "selected" : ""}>${esc(h || "#" + (i + 1))}</option>`).join("")}</select></div>`).join("")}</div><div id="im5" style="margin-top:12px"></div>`;
     const pv = () => { const P = planImport(toRecs(rows, map, fields), kind, ex), cols = fields.filter(f => map[f] >= 0);
@@ -1101,7 +1124,7 @@ async function dataPage(pg) {
     box.querySelectorAll("[data-mf]").forEach(s => s.onchange = () => { map[s.dataset.mf] = +s.value; pv(); }); pv(); };
   $("#bk1").onclick = async () => { $("#bk3").textContent = "⏳ " + t().loading; try { const o = await buildBackup(), n = Object.values(o.data).reduce((a, r) => a + r.length, 0);
     dl(`educonnect-backup-${(o.school.name || "school").replace(/\s+/g, "-")}-${o.exportedAt.slice(0, 10)}.json`, JSON.stringify(o), "application/json"); $("#bk3").textContent = `✅ ${t().bkDone} ${n}` + (o.skipped ? " · ⚠ " + o.skipped.join(", ") : ""); } catch (e) { $("#bk3").textContent = ""; toast(e.code); } };
-  $("#bk2").onclick = async () => { try { const S = await getStudents(true); dl("students.csv", "\uFEFF" + [["name", "father", "class", "roll", "admission no", "admission date", "phone", "address"], ...S.map(s => [s.name, s.father, s.cls, s.roll, s.adm || "", s.admDate || "", s.phone || "", s.address || ""])].map(r => r.map(csvCell).join(",")).join("\r\n"), "text/csv"); } catch (e) { toast(e.code); } };
+  $("#bk2").onclick = async () => { try { const S = await getStudentsAll(true); dl("students.csv", "\uFEFF" + [["name", "father", "class", "roll", "admission no", "admission date", "phone", "address", "status", "left date", "left reason"], ...S.map(s => [s.name, s.father, s.cls, s.roll, s.adm || "", s.admDate || "", s.phone || "", s.address || "", s.status === "left" ? "left" : "active", s.leftDate || "", s.leftReason || ""])].map(r => r.map(csvCell).join(",")).join("\r\n"), "text/csv"); } catch (e) { toast(e.code); } };
   $("#rs1").onchange = async () => { const f = $("#rs1").files[0], box = $("#rs2"); if (!f) return; let o; try { o = JSON.parse(await f.text()); } catch (e) { o = null; }
     if (!o || o.app !== "EduConnect" || !o.data) return void (box.innerHTML = `<p class="err">${t().rsBad}</p>`);
     const n = COLS.reduce((a, c) => a + ((o.data[c] || []).length), 0);
