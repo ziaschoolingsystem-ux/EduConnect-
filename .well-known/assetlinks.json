@@ -3,6 +3,9 @@
   "target": {
     "namespace": "android_app",
     "package_name": "com.ziaschooling.educonnect",
-    "sha256_cert_fingerprints": ["REPLACE_WITH_SHA256"]
+    "sha256_cert_fingerprints": [
+      "57:32:39:5A:0C:C8:A8:3D:A9:BD:BD:39:86:BB:07:EB:80:A5:8D:0E:30:1D:91:08:30:46:35:6C:FB:E0:31:C8"
+    ]
   }
 }]
+
