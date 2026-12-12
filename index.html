@@ -249,6 +249,7 @@ T.en.sub = "Students, teachers, attendance, fees, exams and parent communication
  ar: { fpay: "لا يمكن أن يكون المبلغ المستلم سالبًا أو أكبر من المبلغ المستحق", rsStaffT: "حسابات الموظفين / أولياء الأمور", rsStaffN: "بسبب قيود Firebase لا تُستعاد حسابات الدخول تلقائيًا. أعد إنشاء كل حساب أدناه بكلمة مرور جديدة.", rsStaffGo: "إعادة إنشاء الحساب", rsStaffPw: "كلمة مرور جديدة (6 أحرف على الأقل)", rsStaffDone: "تم إنشاء الحساب", bkFail: "فشلت النسخة الاحتياطية: تعذّرت قراءة هذا الجزء" } };
  Object.keys(NK).forEach(l => Object.assign(T[l], NK[l])); }
 const tx = k => t()[k] || T.en[k] || k;
+Object.assign(T.ur,{"twaSub": "رکنیت اور پیکج کی تفصیل کے لیے اپنے ادارے کے منتظم یا ایڈمن سے رابطہ کریں۔"});Object.assign(T.en,{"twaSub": "For membership and package details, please contact your school administrator or the admin."});
 Object.assign(T.ur,{"tfT": "📦 پیکج کے مطابق فیچرز", "tfHint": "ٹِک = اس پیکج کے اسکول یہ فیچر استعمال کر سکتے ہیں۔ بغیر ٹِک فیچر نظر آئے گا مگر دبانے پر اپگریڈ کا پیغام آئے گا۔ (ٹرائل کے دوران اسکول کو مکمل/پرو سہولت ملتی ہے۔)", "tfFree": "🆓 مفت", "tfStd": "💳 کم فیس", "tfPro": "⭐ زیادہ فیس", "tfUpMsg": "🔒 یہ فیچر آپ کے موجودہ پیکج میں شامل نہیں ہے۔ اسے استعمال کرنے کے لیے پیکج اپگریڈ کریں۔", "tfUpAsk": "اپگریڈ کے لیے اپنے پرنسپل / ادارے کی انتظامیہ سے رابطہ کریں۔", "tfGo": "💳 پیکج اپگریڈ کریں", "adAudT": "اشتہار کس کو، کہاں دکھائیں", "adAudH": "ہر جگہ کے لیے منتخب کریں کہ مفت اسکول، والدین اور ناظرین (ویورز/عام لوگ) میں سے کسے اشتہار نظر آئے۔ اجرت والے اسکولوں میں اشتہار ویسے بھی نہیں دکھتے۔", "adA_free": "مفت اسکول", "adA_parent": "والدین", "adA_viewer": "ناظرین / عوام", "gSearch": "🔎 ایڈمن پینل میں فیچر تلاش کریں…", "gBack": "واپس ڈبوں پر", "tlSchools": "🏫 اسکول", "gNone": "کوئی نتیجہ نہیں"});Object.assign(T.en,{"tfT": "📦 Features by package", "tfHint": "Ticked = schools on this package can use the feature. Unticked features stay visible but show an upgrade message when tapped. (During the trial a school gets the full/pro set.)", "tfFree": "🆓 Free", "tfStd": "💳 Low fee", "tfPro": "⭐ High fee", "tfUpMsg": "🔒 This feature is not included in your current package. Upgrade your package to use it.", "tfUpAsk": "Please ask your principal / school management to upgrade.", "tfGo": "💳 Upgrade package", "adAudT": "Who sees ads, and where", "adAudH": "For each place choose whether free schools, parents and viewers (public) see the ad. Paid schools never see ads.", "adA_free": "Free schools", "adA_parent": "Parents", "adA_viewer": "Viewers / public", "gSearch": "🔎 Search any feature in the admin panel…", "gBack": "Back to boxes", "tlSchools": "🏫 Schools", "gNone": "No results"});
 
 { const NK5 = {
@@ -388,6 +389,8 @@ const loadContact = async () => { if (ctLoaded || !user || (profile && (profile.
 const contactHTML = () => { const c = CFG.contact || {}, ph = String(c.phone || "").replace(/[^\d+]/g, ""); return c.email || c.phone ? `<p class="muted" dir="ltr" style="margin-top:10px">${c.email ? `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>` : ""}${c.email && c.phone ? " · " : ""}${c.phone ? `<a href="tel:${esc(ph)}">${esc(c.phone)}</a>` : ""}</p>` : ""; };
 const limitOf = sc => { const k = sc?.pkg || "standard", D = { free: 100, standard: 500, pro: 1500 }; return +sc?.limit > 0 ? +sc.limit : (+(CFG.limits || {})[k] > 0 ? +CFG.limits[k] : D[k] || 500); };
 const isFree = () => school?.pkg === "free";
+// پلے اسٹور (TWA) سے کھلی ایپ میں ادائیگی/قیمت کی ہدایات چھپائی جاتی ہیں (Google Play Payments پالیسی)۔ ٹیسٹ کے لیے ?twa=1
+const IS_TWA = (() => { try { const q = new URLSearchParams(location.search).get("twa"); if (q === "1" || /^android-app:\/\//.test(document.referrer)) sessionStorage.setItem("twa", "1"); else if (q === "0") sessionStorage.removeItem("twa"); return sessionStorage.getItem("twa") === "1"; } catch (e) { return /^android-app:\/\//.test(document.referrer); } })();
 const FEATS = ["today","staff","students","teachers","tatt","attendance","leaves","quran","notices","daily","events","videos","awards","fees","finance","exams","data","quiz","jobs","market","community"];
 const fk = k => k === "results" ? "exams" : k;
 const tierNow = () => { if (!school || !profile || profile.role === "admin" || profile.role === "viewer") return "pro"; if (subState() === "trial") return "pro"; return school.pkg === "free" ? "free" : school.pkg === "pro" ? "pro" : "standard"; };
@@ -475,7 +478,7 @@ function authView() {
   bindHeader();
   document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => { tab = b.dataset.t; authView(); });
   const v = id => ($("#" + id)?.value || "").trim(), err = m => $("#er").textContent = fe(m);
-  const prl = () => { if (!$("#prc")) return; const p = priceFor(v("ct") || "PK"); $("#prc").textContent = `${t().trial} · ${t().setup}: ${p.setup.toLocaleString()} ${p.cur} · ${t().price}: ${p.monthly.toLocaleString()} ${p.cur}`; }; if ($("#ct")) { $("#ct").onchange = prl; prl(); }
+  const prl = () => { if (!$("#prc")) return; if (IS_TWA) { $("#prc").textContent = t().trial; return; } const p = priceFor(v("ct") || "PK"); $("#prc").textContent = `${t().trial} · ${t().setup}: ${p.setup.toLocaleString()} ${p.cur} · ${t().price}: ${p.monthly.toLocaleString()} ${p.cur}`; }; if ($("#ct")) { $("#ct").onchange = prl; prl(); }
   if ($("#fp")) $("#fp").onclick = async e => { e.preventDefault(); if (!/^\S+@\S+\.\S+$/.test(v("e"))) return err(t().bad);
     try { await sendPasswordResetEmail(auth, v("e")); err(""); toast(t().sent); } catch (x) { err(x.code); } };
   $("#f").onsubmit = async e => {
@@ -512,8 +515,9 @@ function subState() {
   if (ms(school.paidUntil) > n) return "active"; if (ms(school.graceUntil) > n) return "grace";
   return ms(school.trialEnds) > n ? "trial" : "locked";
 }
-function lockView(msg) { app$.innerHTML = header() + `<main class="wrap"><div class="card auth" style="text-align:center"><h2>🔒 ${t().expired}</h2><p class="muted">${msg === "blocked" ? t().blocked : msg === "acct" ? t().acctB : t().staffLock}</p>${contactHTML()}</div></main>`; bindHeader(); }
+function lockView(msg) { app$.innerHTML = header() + `<main class="wrap"><div class="card auth" style="text-align:center"><h2>🔒 ${t().expired}</h2><p class="muted">${msg === "twa" ? tx("twaSub") : msg === "blocked" ? t().blocked : msg === "acct" ? t().acctB : t().staffLock}</p>${contactHTML()}</div></main>`; bindHeader(); }
 async function payView() {
+  if (IS_TWA) return lockView("twa");
   let pend = []; try { pend = (await getDocs(query(collection(db, "schools", profile.schoolId, "paymentRequests"), where("status", "==", "pending")))).docs.map(d => d.data()); } catch (e) { console.warn(e); }
   if (pend.length) { app$.innerHTML = header() + `<main class="wrap"><div class="card auth" style="text-align:center"><h2>⏳ ${t().waitT}</h2><p class="muted">${t().waitN}</p><p dir="ltr"><b>${esc(pend[0].tid)}</b> — ${pend[0].amount}</p><button class="btn pri" id="rf">${t().refresh}</button></div></main>`; bindHeader();
     $("#rf").onclick = async () => { try { school = (await getDoc(doc(db, "schools", profile.schoolId))).data(); } catch (e) { console.warn(e); } dashboard(); }; return; }
@@ -977,6 +981,7 @@ async function community(box, canPost) {
 
 // ---------- اسکول کی سبسکرپشن کا خانہ (پرنسپل/مینیجر) ----------
 async function subPage(pg) {
+  if (IS_TWA) { pg.innerHTML = `<h2>${t().m.sub}</h2><div class="card"><p>${tx("twaSub")}</p>${contactHTML()}</div>`; return; }
   const st = subState(), d = subDays(st), P = CFG.pay, cc = school.country || "PK", pc = priceFor(cc), pl = school.plan && school.plan.custom ? school.plan : pc, first = !school.paidUntil, due = (first ? pl.setup : 0) + pl.monthly, prin = profile.role === "principal", note = (CFG.cNote || {})[cc], showPK = cc === "PK" || !note;
   let R = []; try { R = (await getDocs(query(collection(db, "schools", SID(), "paymentRequests"), orderBy("createdAt", "desc"), limit(10)))).docs.map(x => ({ id: x.id, ...x.data() })); } catch (e) { console.warn(e); }
   const pend = R.find(x => x.status === "pending"), SL = { trial: "spTrial", active: "spActive", grace: "spGrace", free: "spFree", locked: "spLocked", blocked: "spBlocked", ok: "spActive" }, until = st === "trial" ? school.trialEnds : st === "grace" ? school.graceUntil : school.paidUntil;
@@ -1839,6 +1844,7 @@ async function mkSell(b) {
     document.querySelectorAll("[data-ss]").forEach(x => x.onclick = () => { const c = prompt(t().mkCourier, ""); if (c === null) return; const n = prompt(t().mkTrackNo, ""); if (n === null) return; up(x.dataset.ss, { status: "shipped", courier: c.trim().slice(0, 60), track: n.trim().slice(0, 60) }); });
     document.querySelectorAll("[data-sd]").forEach(x => x.onclick = () => up(x.dataset.sd, { status: "delivered", deliveredAt: serverTimestamp() }));
     document.querySelectorAll("[data-sk]").forEach(x => x.onclick = () => { const o = O.find(z => z.id === x.dataset.sk); up(o.id, { status: "completed", comm: mkCom(o) }); });
+  } else if (V === "spl" && IS_TWA) { b.innerHTML = `<div class="card"><p>${tx("twaSub")}</p></div>`;
   } else if (V === "spl") {
     const M = mkM(), cur = mkTierOf(S), P2 = CFG.pay; let R = []; try { R = (await getDocs(query(collection(db, "sellerPayments"), where("uid", "==", user.uid)))).docs.map(x => ({ id: x.id, ...x.data() })).sort((a, c) => mkTs(c) - mkTs(a)); } catch (er) { console.warn(er); }
     const pend = R.find(x => x.status === "pending"), stl = { pending: t().lqPend, approved: t().lqOk, rejected: t().lqNo };
