@@ -103,7 +103,7 @@ import { getFirestore, getDocFromCache, getDocsFromCache, initializeFirestore, p
 const firebaseConfig = { apiKey:"AIzaSyC5fYXTykPQE5v3E0-ZQUg2H-t2R4-y1ao", authDomain:"educonnect-f59dc.firebaseapp.com", projectId:"educonnect-f59dc", storageBucket:"educonnect-f59dc.firebasestorage.app", messagingSenderId:"510048770853", appId:"1:510048770853:web:8a326cbe88aa390896d8cc" };
 // 👉 یہاں اپنے اصل اکاؤنٹ نمبر لکھیں۔ ایڈمن پینل (حصہ 5) آنے پر Firestore کے settings/app سے خود بدل جائیں گے۔
 const CFG = { trialDays:7, monthly:550, setup:2500, graceDays:2, contact:{}, modules:{},
-  pay:{ bankName:"Meezan Bank", title:"Zia ul Rehman", account:"", iban:"PK06MEZN0000300107978364", easypaisa:"03348989092", epTitle:"Zia ul Rehman" } };
+  pay:{ bankName:"", title:"", account:"", iban:"", easypaisa:"", epTitle:"" } };
 const app = initializeApp(firebaseConfig), auth = getAuth(app), db = (() => { try { return initializeFirestore(app, { localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }), experimentalAutoDetectLongPolling: true }); } catch (e) { return getFirestore(app); } })();
 
 const T = {
@@ -384,7 +384,7 @@ const modOn = k => !(CFG.modules && CFG.modules[modKey(k)] === false);
 const MODS = ["staff", "students", "teachers", "tatt", "attendance", "leaves", "quran", "notices", "daily", "today", "events", "videos", "awards", "fees", "finance", "exams", "profile", "data", "community", "quiz", "jobs", "market", "board", "directory"];
 const modLabel = k => k === "board" ? t().boardM : k === "directory" ? t().directory : (t().m[k] || k);
 let ctLoaded = false;
-const loadContact = async () => { if (ctLoaded || !user || (profile && (profile.role === "viewer" || !profile.schoolId) && profile.role !== "admin")) return; ctLoaded = true; try { const sn = await getDoc(doc(db, "adminContact", "main")); if (sn.exists()) CFG.contact = sn.data(); else if (profile && profile.role === "admin") { const seed = { email: "Zia.schooling.system@gmail.com", phone: "03348989092" }; await setDoc(doc(db, "adminContact", "main"), seed); CFG.contact = seed; } } catch (e) { ctLoaded = false; console.warn(e); } };
+const loadContact = async () => { if (ctLoaded || !user || (profile && (profile.role === "viewer" || !profile.schoolId) && profile.role !== "admin")) return; ctLoaded = true; try { const sn = await getDoc(doc(db, "adminContact", "main")); if (sn.exists()) CFG.contact = sn.data(); } catch (e) { ctLoaded = false; console.warn(e); } };
 const contactHTML = () => { const c = CFG.contact || {}, ph = String(c.phone || "").replace(/[^\d+]/g, ""); return c.email || c.phone ? `<p class="muted" dir="ltr" style="margin-top:10px">${c.email ? `<a href="mailto:${esc(c.email)}">${esc(c.email)}</a>` : ""}${c.email && c.phone ? " · " : ""}${c.phone ? `<a href="tel:${esc(ph)}">${esc(c.phone)}</a>` : ""}</p>` : ""; };
 const limitOf = sc => { const k = sc?.pkg || "standard", D = { free: 100, standard: 500, pro: 1500 }; return +sc?.limit > 0 ? +sc.limit : (+(CFG.limits || {})[k] > 0 ? +CFG.limits[k] : D[k] || 500); };
 const isFree = () => school?.pkg === "free";
