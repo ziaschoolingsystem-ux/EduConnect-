@@ -1,11 +1,8 @@
 [{
-  "relation": ["delegate_permission/common.handle_all_urls"],
-  "target": {
-    "namespace": "android_app",
-    "package_name": "com.ziaschooling.educonnect",
-    "sha256_cert_fingerprints": [
-      "57:32:39:5A:0C:C8:A8:3D:A9:BD:BD:39:86:BB:07:EB:80:A5:8D:0E:30:1D:91:08:30:46:35:6C:FB:E0:31:C8"
-    ]
-  }
-}]
-
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.ziaschooling.educonnectapp",
+        "sha256_cert_fingerprints": ["86:EC:42:FE:BD:76:D3:2B:D6:90:36:A3:EE:DC:6C:A4:EC:ED:76:F6:0E:90:8A:0E:72:40:CD:CE:5B:F4:89:B1"]
+      }
+    }]
